@@ -38,14 +38,6 @@ jobs:
         with:
           repository: the-cascade-protocol/cascade-vocabulary
           checkout: cascade-vocabulary
-      - name: The runtime's report writer, beside this repository
-        uses: actions/checkout@v7
-        with:
-          repository: the-cascade-protocol/cascade-runtime-js
-          ref: main
-          path: cascade-runtime-js
-          sparse-checkout: scripts
-          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: "24"
@@ -56,24 +48,13 @@ jobs:
         run: npm run typecheck
       - if: ${{ !cancelled() }}
         run: npm run lint
-      - name: The tests, with the report the unit-test page is made from
+      - name: The tests
         if: ${{ !cancelled() }}
         run: |
           npm run build
-          mkdir -p ../unit-tests
           node --test \
             --test-reporter=spec --test-reporter-destination=stdout \
-            --test-reporter=../cascade-runtime-js/scripts/junit-reporter.mjs \
-            --test-reporter-destination=../unit-tests/junit.xml \
             "dist/host/test/**/*.test.js"
-      - if: ${{ !cancelled() }}
-        run: cp host/test/spec.json ../unit-tests/spec.json
-      - if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: unit-tests
-          path: unit-tests
-          if-no-files-found: error
 
   pack:
     needs: check
