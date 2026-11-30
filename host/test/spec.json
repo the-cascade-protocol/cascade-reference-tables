@@ -1,7 +1,0 @@
-{
-  "about": "The host that builds the project's reference tables from their publishers' releases, the builders it runs, and the feed an app reads them from.",
-  "build": [
-    "The published feed, held to its shapes · feed/feed.ttl",
-    "The licences the source shape lists, held to vocab/licences.ttl"
-  ]
-}
