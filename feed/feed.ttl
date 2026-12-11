@@ -32,7 +32,7 @@
         <urn:uuid:cf861deb-999f-4f57-9cca-4b2cbe421bf4>,
         <urn:uuid:f110e5af-abb3-418f-9b24-ecbd1ffa5540>,
         <urn:uuid:f71f6797-48ec-4875-9b87-4cb1be1d9be0> ;
-    dct:modified "2026-10-23T21:37:53Z"^^xsd:dateTime ;
+    dct:modified "2026-12-11T23:49:23Z"^^xsd:dateTime ;
     dct:title "Cascade reference tables (DRAFT)" .
 
 <ni:///sha-256;1HVYVDYA4Qj1ivM5wrzvPHwgJ4DOHZauw9wp7o3dl44>
@@ -398,6 +398,42 @@
     sssom:subject_source_version "2026-10-05 (builder 8)" ;
     tables:builderVersion "8" .
 
+<ni:///sha-256;P_Vzkm4AtY1esao5PNivyqsRSLIziAuXLW7JF8Wv6a4>
+    a dcat:Dataset,
+        prov:Entity,
+        sssom:MappingSet ;
+    adms:versionNotes "675 added, 1 removed, 0 changed" ;
+    dcat:distribution <rows/aeada703aa4ce4f39e1b9a8b68a4221ab082a07f6bdffaeb43eb1aecfec4bb04.nq.gz> ;
+    dcat:version "2026-12-07" ;
+    dct:issued "2026-12-11T23:49:23Z"^^xsd:dateTime ;
+    pav:version "2026-12-07" ;
+    prov:specializationOf <urn:uuid:cab9299d-e0e6-4d85-858b-7167d0fcbeb6> ;
+    prov:wasAttributedTo <urn:uuid:4a812e10-d71a-4ac2-a8ca-d3af6d3c31a7> ;
+    prov:wasDerivedFrom <ni:///sha-256;r4MuIhVl1QNTeNTltdQ6sCwtlUbEKudhf6c3Beqni7M>,
+        <ni:///sha-256;rtKeznVyOftfq5Q65Kx3lXa3gcE2MbSXrQ83CIU4lIc> ;
+    prov:wasRevisionOf <ni:///sha-256;NsiXdl--ZXTjDPo6A1ZLepr8rQPft-PZNAEpzlGXLz0> ;
+    sssom:license <http://creativecommons.org/publicdomain/mark/1.0/> ;
+    sssom:mapping_set_version "2026-12-07" ;
+    sssom:mapping_tool "nlm-rxnorm-prescribable" ;
+    sssom:mapping_tool_version "8" ;
+    sssom:subject_source_version "2026-12-07" ;
+    tables:builderVersion "8" .
+
+<ni:///sha-256;PoVgsPd8DWMQOgiUdSEJ-4UbKm4PWrL0lOWum4ql56M>
+    a dcat:Dataset,
+        prov:Entity ;
+    adms:versionNotes "588 added, 0 removed, 24 changed" ;
+    dcat:distribution <rows/42f6d6e24943b3d55a99fa39c19de5e3005251a9a3f16000619b184d0290d3a6.nq.gz> ;
+    dcat:version "2026-12-07" ;
+    dct:issued "2026-12-11T23:49:23Z"^^xsd:dateTime ;
+    pav:version "2026-12-07" ;
+    prov:specializationOf <urn:uuid:9e794869-eb5a-4818-a8d9-1cff8abae5ba> ;
+    prov:wasAttributedTo <urn:uuid:4a812e10-d71a-4ac2-a8ca-d3af6d3c31a7> ;
+    prov:wasDerivedFrom <ni:///sha-256;r4MuIhVl1QNTeNTltdQ6sCwtlUbEKudhf6c3Beqni7M>,
+        <ni:///sha-256;rtKeznVyOftfq5Q65Kx3lXa3gcE2MbSXrQ83CIU4lIc> ;
+    prov:wasRevisionOf <ni:///sha-256;kal7jdT_etLj1y1ARUHe_x4letwvBhBvq2ny4K4KOho> ;
+    tables:builderVersion "8" .
+
 <ni:///sha-256;QEAWUp_1XTBEGPnHDHSleu_OoTO4XFO60JN-SWDI5Os>
     a dcat:Dataset,
         prov:Entity ;
@@ -575,6 +611,27 @@
     dct:title "LoincTable/MapTo.csv" ;
     spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "775bab444c9c617edc7e6cf4e5f775a500f0391956552f40b2635ef7209ceeb0" ] .
 
+<ni:///sha-256;dUQgwKMZN5CDBceqA2je_iGJxWJ7HvCjafl5zDoZ060>
+    a dcat:Dataset,
+        prov:Entity,
+        sssom:MappingSet ;
+    adms:versionNotes "93 added, 0 removed, 0 changed" ;
+    dcat:distribution <rows/dcfcb6d70994125f06eaa111fe8a8ce52d71b062266171e61d4b9804a59e6630.nq.gz> ;
+    dcat:version "2026-12-07" ;
+    dct:issued "2026-12-11T23:49:23Z"^^xsd:dateTime ;
+    pav:version "2026-12-07" ;
+    prov:specializationOf <urn:uuid:cf861deb-999f-4f57-9cca-4b2cbe421bf4> ;
+    prov:wasAttributedTo <urn:uuid:4a812e10-d71a-4ac2-a8ca-d3af6d3c31a7> ;
+    prov:wasDerivedFrom <ni:///sha-256;r4MuIhVl1QNTeNTltdQ6sCwtlUbEKudhf6c3Beqni7M>,
+        <ni:///sha-256;rtKeznVyOftfq5Q65Kx3lXa3gcE2MbSXrQ83CIU4lIc> ;
+    prov:wasRevisionOf <ni:///sha-256;m5gNEa4spa1nYbSs6zXIPGgkWydXjwn2shjjBRpChY4> ;
+    sssom:license <http://creativecommons.org/publicdomain/mark/1.0/> ;
+    sssom:mapping_set_version "2026-12-07" ;
+    sssom:mapping_tool "nlm-rxnorm-prescribable" ;
+    sssom:mapping_tool_version "8" ;
+    sssom:subject_source_version "2026-12-07" ;
+    tables:builderVersion "8" .
+
 <ni:///sha-256;fJrYuEp_DoVnGFM8vtDN_FGOMzM_fz8LPtFjTYoe6R4>
     a dcat:Dataset,
         prov:Entity,
@@ -614,6 +671,21 @@
     sssom:mapping_tool_version "5" ;
     sssom:subject_source_version "2026-10-05 (builder 5)" ;
     tables:builderVersion "5" .
+
+<ni:///sha-256;j3ChcH_XGAJatoL4MZIf8_3UrK09a5TfY4_jHcvAFXo>
+    a dcat:Dataset,
+        prov:Entity ;
+    adms:versionNotes "209 added, 0 removed, 0 changed" ;
+    dcat:distribution <rows/25eb3184dc8bcd698fa9511b18c0fe0bc431476b539629765693e6ca96db05bb.nq.gz> ;
+    dcat:version "2026-12-07" ;
+    dct:issued "2026-12-11T23:49:23Z"^^xsd:dateTime ;
+    pav:version "2026-12-07" ;
+    prov:specializationOf <urn:uuid:61ca1c5b-722e-4baa-88a8-1e4e4a8afe12> ;
+    prov:wasAttributedTo <urn:uuid:4a812e10-d71a-4ac2-a8ca-d3af6d3c31a7> ;
+    prov:wasDerivedFrom <ni:///sha-256;r4MuIhVl1QNTeNTltdQ6sCwtlUbEKudhf6c3Beqni7M>,
+        <ni:///sha-256;rtKeznVyOftfq5Q65Kx3lXa3gcE2MbSXrQ83CIU4lIc> ;
+    prov:wasRevisionOf <ni:///sha-256;DeYEGPUu7mWKnzhFOflQQSLDiYKcIodm1rjI2SQWJkc> ;
+    tables:builderVersion "8" .
 
 <ni:///sha-256;jtNRwp88tWvt644ry4-laTH41-uI4igNyXctfT6xaXc>
     a prov:Entity ;
@@ -682,6 +754,21 @@
     sssom:subject_source_version "2026-10-05 (builder 8)" ;
     tables:builderVersion "8" .
 
+<ni:///sha-256;mWIrXseE4knffCl68NsYq36hSGmis6eicVwcrK5yE00>
+    a dcat:Dataset,
+        prov:Entity ;
+    adms:versionNotes "134 added, 0 removed, 0 changed" ;
+    dcat:distribution <rows/73f0d343e808af6711ae666641547578e0e84df6cf607c021e975839c7ece5ee.nq.gz> ;
+    dcat:version "2026-12-07" ;
+    dct:issued "2026-12-11T23:49:23Z"^^xsd:dateTime ;
+    pav:version "2026-12-07" ;
+    prov:specializationOf <urn:uuid:6828cb6b-4adc-460b-8f01-08d36ef2ae88> ;
+    prov:wasAttributedTo <urn:uuid:4a812e10-d71a-4ac2-a8ca-d3af6d3c31a7> ;
+    prov:wasDerivedFrom <ni:///sha-256;r4MuIhVl1QNTeNTltdQ6sCwtlUbEKudhf6c3Beqni7M>,
+        <ni:///sha-256;rtKeznVyOftfq5Q65Kx3lXa3gcE2MbSXrQ83CIU4lIc> ;
+    prov:wasRevisionOf <ni:///sha-256;Th5sT_qWjb26xofek35qG9Sm88egbWa8GibjkQ1D22M> ;
+    tables:builderVersion "8" .
+
 <ni:///sha-256;mbXCvhb_U-q4YcwL5LHay6J_aHuP9LxwBnmUQ1UDfuA>
     a prov:Entity ;
     dct:modified "2026-06-16T09:20:00Z"^^xsd:dateTime ;
@@ -709,6 +796,16 @@
         <ni:///sha-256;79Kmdw8PZIznbhCsKIlgKy6o-oyktj3rM8qIPn0NdBM> ;
     prov:wasRevisionOf <ni:///sha-256;Z0gMEk0Iq2pNqMByQjSjSP2cZGl6sksWU_pjVFK1MGE> ;
     tables:builderVersion "3" .
+
+<ni:///sha-256;r4MuIhVl1QNTeNTltdQ6sCwtlUbEKudhf6c3Beqni7M>
+    a prov:Entity ;
+    dct:title "history.jsonl" ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "af832e221565d5035378d4e5b5d43ab02c2d9546c42ae7617fa73705eaa78bb3" ] .
+
+<ni:///sha-256;rtKeznVyOftfq5Q65Kx3lXa3gcE2MbSXrQ83CIU4lIc>
+    a prov:Entity ;
+    dct:title "RxNorm_full_prescribe_12072026.zip" ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "aed29ece757239fb5fab943ae4ac779576b781c13631b497ad0f370885389487" ] .
 
 <ni:///sha-256;sOc-03stRJb9KvTUumFyGMdbKemAjKF3Q3f6MDnKRBg>
     a dcat:Dataset,
@@ -832,6 +929,13 @@
     dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
     spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "1901f8f66b71df214453e69825301b78502eb225cb565f3fc626f364ed7d06db" ] .
 
+<rows/25eb3184dc8bcd698fa9511b18c0fe0bc431476b539629765693e6ca96db05bb.nq.gz>
+    a dcat:Distribution ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <rows/25eb3184dc8bcd698fa9511b18c0fe0bc431476b539629765693e6ca96db05bb.nq.gz> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "25eb3184dc8bcd698fa9511b18c0fe0bc431476b539629765693e6ca96db05bb" ] .
+
 <rows/26be80bd6720d2be1110ec4aad4b22bfe87013670794142f72ccf0b3eaf8dfc8.nq.gz>
     a dcat:Distribution ;
     dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
@@ -859,6 +963,13 @@
     dcat:downloadURL <rows/39014a19821b949a65cb6d84577f944e7482593def164f4658b96f1bd7d0ff89.nq.gz> ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
     spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "39014a19821b949a65cb6d84577f944e7482593def164f4658b96f1bd7d0ff89" ] .
+
+<rows/42f6d6e24943b3d55a99fa39c19de5e3005251a9a3f16000619b184d0290d3a6.nq.gz>
+    a dcat:Distribution ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <rows/42f6d6e24943b3d55a99fa39c19de5e3005251a9a3f16000619b184d0290d3a6.nq.gz> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "42f6d6e24943b3d55a99fa39c19de5e3005251a9a3f16000619b184d0290d3a6" ] .
 
 <rows/4586b35dabebacc1ff9b95271d4eeead3b37df1140101383683542b88cec7acf.nq.gz>
     a dcat:Distribution ;
@@ -922,6 +1033,13 @@
     dcat:downloadURL <rows/6bbf22724ca3257a791a9e849ef643935dd9cc3732963c4b6eddb83a234990be.nq.gz> ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
     spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "6bbf22724ca3257a791a9e849ef643935dd9cc3732963c4b6eddb83a234990be" ] .
+
+<rows/73f0d343e808af6711ae666641547578e0e84df6cf607c021e975839c7ece5ee.nq.gz>
+    a dcat:Distribution ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <rows/73f0d343e808af6711ae666641547578e0e84df6cf607c021e975839c7ece5ee.nq.gz> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "73f0d343e808af6711ae666641547578e0e84df6cf607c021e975839c7ece5ee" ] .
 
 <rows/782b26ae31ee11cb3057e2a00f3418dccb73d1a8d46df19ff2a224f97c64ed44.nq.gz>
     a dcat:Distribution ;
@@ -1028,6 +1146,13 @@
     dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
     spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "ab7d8438c8c41526c6c28e9e535d4d3846e8ce3cc5d52503bedf13163b270c35" ] .
 
+<rows/aeada703aa4ce4f39e1b9a8b68a4221ab082a07f6bdffaeb43eb1aecfec4bb04.nq.gz>
+    a dcat:Distribution ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <rows/aeada703aa4ce4f39e1b9a8b68a4221ab082a07f6bdffaeb43eb1aecfec4bb04.nq.gz> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "aeada703aa4ce4f39e1b9a8b68a4221ab082a07f6bdffaeb43eb1aecfec4bb04" ] .
+
 <rows/b58ad7ad40928e48b8d9a08aa5cc51f67575917921c54623f6861f698c060d97.nq.gz>
     a dcat:Distribution ;
     dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
@@ -1048,6 +1173,13 @@
     dcat:downloadURL <rows/db0bb45e5eddbc104bb606ba976c22e3542f3eeab5b9d124104ca6d4cdd0ca8d.nq.gz> ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
     spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "db0bb45e5eddbc104bb606ba976c22e3542f3eeab5b9d124104ca6d4cdd0ca8d" ] .
+
+<rows/dcfcb6d70994125f06eaa111fe8a8ce52d71b062266171e61d4b9804a59e6630.nq.gz>
+    a dcat:Distribution ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <rows/dcfcb6d70994125f06eaa111fe8a8ce52d71b062266171e61d4b9804a59e6630.nq.gz> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "dcfcb6d70994125f06eaa111fe8a8ce52d71b062266171e61d4b9804a59e6630" ] .
 
 <rows/e3238bf09753e3f8c5f220c4b549bbd4df755fda301986858600d004ca7e18e9.nq.gz>
     a dcat:Distribution ;
@@ -1167,8 +1299,9 @@
     a cascade:ReferenceSeries,
         dcat:Dataset ;
     cascade:tableKind cascade:DrugProducts ;
-    dcat:hasCurrentVersion <ni:///sha-256;DeYEGPUu7mWKnzhFOflQQSLDiYKcIodm1rjI2SQWJkc> ;
+    dcat:hasCurrentVersion <ni:///sha-256;j3ChcH_XGAJatoL4MZIf8_3UrK09a5TfY4_jHcvAFXo> ;
     dcat:hasVersion <ni:///sha-256;DeYEGPUu7mWKnzhFOflQQSLDiYKcIodm1rjI2SQWJkc>,
+        <ni:///sha-256;j3ChcH_XGAJatoL4MZIf8_3UrK09a5TfY4_jHcvAFXo>,
         <ni:///sha-256;yPNnVXOEiVM_teaQ_gNI7qegPyDrxKMslyEPD1HNGM0> ;
     dct:bibliographicCitation "This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product." ;
     dct:license <http://creativecommons.org/publicdomain/mark/1.0/> ;
@@ -1193,8 +1326,9 @@
     a cascade:ReferenceSeries,
         dcat:Dataset ;
     cascade:tableKind cascade:RetiredCodes ;
-    dcat:hasCurrentVersion <ni:///sha-256;Th5sT_qWjb26xofek35qG9Sm88egbWa8GibjkQ1D22M> ;
-    dcat:hasVersion <ni:///sha-256;Th5sT_qWjb26xofek35qG9Sm88egbWa8GibjkQ1D22M> ;
+    dcat:hasCurrentVersion <ni:///sha-256;mWIrXseE4knffCl68NsYq36hSGmis6eicVwcrK5yE00> ;
+    dcat:hasVersion <ni:///sha-256;Th5sT_qWjb26xofek35qG9Sm88egbWa8GibjkQ1D22M>,
+        <ni:///sha-256;mWIrXseE4knffCl68NsYq36hSGmis6eicVwcrK5yE00> ;
     dct:bibliographicCitation "This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product." ;
     dct:license <http://creativecommons.org/publicdomain/mark/1.0/> ;
     dct:publisher <https://ror.org/0060t0j89> ;
@@ -1246,8 +1380,9 @@
     a cascade:ReferenceSeries,
         dcat:Dataset ;
     cascade:tableKind cascade:CodeNames ;
-    dcat:hasCurrentVersion <ni:///sha-256;kal7jdT_etLj1y1ARUHe_x4letwvBhBvq2ny4K4KOho> ;
+    dcat:hasCurrentVersion <ni:///sha-256;PoVgsPd8DWMQOgiUdSEJ-4UbKm4PWrL0lOWum4ql56M> ;
     dcat:hasVersion <ni:///sha-256;Bldp7_nf-OGuyFYioV_cgFlDgPFsNWCXaNZxj-YZoG8>,
+        <ni:///sha-256;PoVgsPd8DWMQOgiUdSEJ-4UbKm4PWrL0lOWum4ql56M>,
         <ni:///sha-256;kal7jdT_etLj1y1ARUHe_x4letwvBhBvq2ny4K4KOho> ;
     dct:bibliographicCitation "This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product." ;
     dct:license <http://creativecommons.org/publicdomain/mark/1.0/> ;
@@ -1305,9 +1440,10 @@
     a cascade:ReferenceSeries,
         dcat:Dataset ;
     cascade:tableKind cascade:ProductIngredients ;
-    dcat:hasCurrentVersion <ni:///sha-256;NsiXdl--ZXTjDPo6A1ZLepr8rQPft-PZNAEpzlGXLz0> ;
+    dcat:hasCurrentVersion <ni:///sha-256;P_Vzkm4AtY1esao5PNivyqsRSLIziAuXLW7JF8Wv6a4> ;
     dcat:hasVersion <ni:///sha-256;EStDF-p0nfL0iLcKqTwc3uXf4-tmgQbvWAneo9Hg_CI>,
         <ni:///sha-256;NsiXdl--ZXTjDPo6A1ZLepr8rQPft-PZNAEpzlGXLz0>,
+        <ni:///sha-256;P_Vzkm4AtY1esao5PNivyqsRSLIziAuXLW7JF8Wv6a4>,
         <ni:///sha-256;ZB0Knn3eLEuMXZO2UAxQ1Fz16o7IC1aFCgE6BGyIdWE>,
         <ni:///sha-256;golhEaB3F5j-Jnd91L4ThPmKnc5zb8LKCCfvWYL-IIQ> ;
     dct:bibliographicCitation "This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product." ;
@@ -1320,9 +1456,10 @@
     a cascade:ReferenceSeries,
         dcat:Dataset ;
     cascade:tableKind cascade:BrandGenerics ;
-    dcat:hasCurrentVersion <ni:///sha-256;m5gNEa4spa1nYbSs6zXIPGgkWydXjwn2shjjBRpChY4> ;
+    dcat:hasCurrentVersion <ni:///sha-256;dUQgwKMZN5CDBceqA2je_iGJxWJ7HvCjafl5zDoZ060> ;
     dcat:hasVersion <ni:///sha-256;F0FaPQH1w75tY2g4up1goTUEHq9Jvzmt9WbYLJNyKvA>,
         <ni:///sha-256;GtXGNa2VLBkvTgNDAmpFUsBtn6IZZoUmhlIsiKdoC1M>,
+        <ni:///sha-256;dUQgwKMZN5CDBceqA2je_iGJxWJ7HvCjafl5zDoZ060>,
         <ni:///sha-256;m5gNEa4spa1nYbSs6zXIPGgkWydXjwn2shjjBRpChY4> ;
     dct:bibliographicCitation "This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product." ;
     dct:license <http://creativecommons.org/publicdomain/mark/1.0/> ;
