@@ -99,7 +99,7 @@ export async function readContract(
           folder: resolve(vocabularyFolder),
           said: `cascade-vocabulary: ${resolve(vocabularyFolder)}, as given`,
         };
-  const vocabulary = await Vocabulary.read(resolved.folder, resolved);
+  const vocabulary = await Vocabulary.read(resolved.folder);
   const shapes = (file: string): string => join(root, "shapes", file);
   return {
     root,
@@ -228,7 +228,7 @@ function archivesPublisherFiles(contract: Contract, source: Source): boolean {
 
 /**
  * The builder's rows of each series its source declares, every one checked; a `Refusal` names what is wrong. What the
- * builder finds worth showing is added to `findings`, and the name of each of the vocabulary's maps it reads to `maps`.
+ * builder finds worth showing is added to `findings`.
  */
 export async function builtRows(
   contract: Contract,
@@ -236,7 +236,6 @@ export async function builtRows(
   build: Build,
   release: string,
   findings: string[] = [],
-  maps: Set<string> = new Set(),
 ): Promise<Map<string, SeriesRows>> {
   const declared = await declarationViolations(contract, source);
   if (declared.length > 0)
@@ -262,7 +261,6 @@ export async function builtRows(
         gzipped: source.gzipped,
         genes: new Map(source.series.map((s) => [s.iri, s.coversGene])),
         finding: (text) => findings.push(text),
-        mapRead: (name) => maps.add(name),
       }),
     )) {
       const row = contract.schema.check(yielded);
@@ -477,14 +475,12 @@ export async function build(
 ): Promise<Outcome[]> {
   const { source } = options;
   const findings: string[] = [];
-  const maps = new Set<string>();
   const series = await builtRows(
     contract,
     source,
     options.build,
     options.release,
     findings,
-    maps,
   );
   const feed = await Feed.readOrEmpty(options.feed);
   const folders = [
@@ -533,8 +529,6 @@ export async function build(
       ...(address === undefined ? {} : { source: address }),
     });
   }
-  for (const name of [...maps].sort())
-    inputs.push(contract.vocabulary.mapInput(name));
   const released = [...inputs];
   if (carried.history !== undefined) {
     const checksum = sha256(carried.history).toString("hex");

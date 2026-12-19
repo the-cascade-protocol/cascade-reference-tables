@@ -19,8 +19,6 @@ export interface ReleaseContext {
   /** The genes each series declares, by its IRI. */
   readonly genes?: ReadonlyMap<string, readonly string[]>;
   readonly finding?: (text: string) => void;
-  /** Told the name of each map the build reads. */
-  readonly mapRead?: (name: string) => void;
 }
 
 /** A release in a folder, whose files are those `owner` declares by name. */
@@ -51,11 +49,6 @@ export function releaseOf(
     },
     codeIri: (system, code) => vocabulary.codeIri(system, code),
     concepts: (scheme) => vocabulary.concepts(scheme),
-    map: (name) => {
-      const found = vocabulary.map(name);
-      context.mapRead?.(name);
-      return found;
-    },
     genes: (series) => context.genes?.get(series) ?? [],
     finding: (text) => context.finding?.(text),
   };

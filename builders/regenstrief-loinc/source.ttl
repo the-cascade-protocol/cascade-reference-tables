@@ -33,8 +33,3 @@
     rdfs:label "Regenstrief LOINC panel members" ;
     cascade:tableKind cascade:PanelMembers ;
     dct:source <urn:uuid:624de99d-c275-433e-9ff1-5f1eaa65abe9> .
-
-<urn:uuid:441f6c82-a978-4438-b59c-c85ad82e280c> a cascade:ReferenceSeries ;
-    rdfs:label "Regenstrief LOINC lab headings" ;
-    cascade:tableKind cascade:LabHeadings ;
-    dct:source <urn:uuid:624de99d-c275-433e-9ff1-5f1eaa65abe9> .
