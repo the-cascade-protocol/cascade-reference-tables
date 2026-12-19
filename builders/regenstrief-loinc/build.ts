@@ -68,8 +68,8 @@ interface Copy {
 
 /**
  * `Loinc.csv` gives the names and statuses of the codes, `MapTo.csv` what retires them, and `PanelsAndForms.csv` the
- * panels. The vocabulary's lab headings map, applied to the CLASS, COMPONENT and SYSTEM of each code that ships and is
- * not retired, gives the lab headings. LOINC's own fields are written as they are, and what carries a third party's copyright notice is left out:
+ * panels. The vocabulary's lab headings map, applied to the CLASS, COMPONENT and SYSTEM of each code that ships, retired or
+ * not, gives the lab headings. LOINC's own fields are written as they are, and what carries a third party's copyright notice is left out:
  * a code with a notice, and a panel that has, or whose rows (in any copy of it) or members have, one. A retired code's
  * replacement is written only when this build names the replacement, so no relation points at an unnamed code.
  *
@@ -250,12 +250,7 @@ const build: Build = async function* (release) {
     };
 
   const labCodes = [...terms]
-    .filter(
-      ([, term]) =>
-        SHIPPED_CLASSES.has(term.classType) &&
-        !term.noticed &&
-        RETIRED.get(term.status) === false,
-    )
+    .filter(([, term]) => SHIPPED_CLASSES.has(term.classType) && !term.noticed)
     .map(([code]) => code)
     .sort();
   for (const [code, heading] of headingsOf(release, labCodes, terms))
@@ -285,20 +280,33 @@ function headingRules(release: Release): Rule[] {
     const subject = `${q.subject.termType}:${q.subject.value}`;
     const of = bySubject.get(subject) ?? new Map<string, string[]>();
     bySubject.set(subject, of);
-    of.set(q.predicate.value, [
-      ...(of.get(q.predicate.value) ?? []),
-      q.object.value,
-    ]);
+    const values = of.get(q.predicate.value) ?? [];
+    if (!values.includes(q.object.value)) values.push(q.object.value);
+    of.set(q.predicate.value, values);
   }
   const rules: Rule[] = [];
-  for (const [subject, of] of bySubject) {
+  for (const of of bySubject.values()) {
     if (!(of.get(RDF_TYPE) ?? []).includes(`${CASCADE}LabHeadingRule`))
       continue;
+    const stated = (predicate: string, what: string): string =>
+      (of.get(predicate) ?? []).map((v) => `${what} ${v}`).join(", ");
+    const described = [
+      stated(`${CASCADE}headingStep`, "step"),
+      ...[...RULE_KEYS].map(([predicate, field]) =>
+        (of.get(predicate) ?? [])
+          .map((v) => (field === "code" ? `code ${v}` : `${field} "${v}"`))
+          .join(", "),
+      ),
+      stated(`${CASCADE}givesHeading`, "giving"),
+    ]
+      .filter((part) => part !== "")
+      .join(", ");
+    const rule = `the rule (${described === "" ? "stating nothing" : described})`;
     const one = (predicate: string): string => {
       const values = of.get(predicate) ?? [];
       if (values.length !== 1)
         throw new Error(
-          `the vocabulary's map ${HEADINGS_MAP} gives the rule ${subject} ${values.length} ${predicate}`,
+          `the vocabulary's map ${HEADINGS_MAP} gives ${rule} ${values.length} ${predicate}`,
         );
       return values[0]!;
     };
@@ -310,7 +318,7 @@ function headingRules(release: Release): Rule[] {
         !RULE_KEYS.has(predicate)
       )
         throw new Error(
-          `the vocabulary's map ${HEADINGS_MAP} keys the rule ${subject} on ${predicate}, which this builder does not read`,
+          `the vocabulary's map ${HEADINGS_MAP} keys ${rule} on ${predicate}, which this builder does not read`,
         );
     const keys = [...RULE_KEYS]
       .filter(([predicate]) => of.has(predicate))
@@ -319,13 +327,13 @@ function headingRules(release: Release): Rule[] {
         if (field !== "code") return [field, value] as const;
         if (!value.startsWith(stem))
           throw new Error(
-            `the vocabulary's map ${HEADINGS_MAP} keys the rule ${subject} on ${value}, which is no LOINC code`,
+            `the vocabulary's map ${HEADINGS_MAP} keys ${rule} on ${value}, which is no LOINC code`,
           );
         return [field, value.slice(stem.length)] as const;
       });
     if (keys.length === 0)
       throw new Error(
-        `the vocabulary's map ${HEADINGS_MAP} keys the rule ${subject} on nothing`,
+        `the vocabulary's map ${HEADINGS_MAP} keys ${rule} on nothing`,
       );
     rules.push({
       step: Number(one(`${CASCADE}headingStep`)),

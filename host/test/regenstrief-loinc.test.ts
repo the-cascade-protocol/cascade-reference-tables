@@ -1,8 +1,16 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { appendFile, cp, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { before, describe, it } from "node:test";
-import { builtRows, type Contract, readContract } from "../src/pipeline.js";
+import { after, before, describe, it } from "node:test";
+import { Feed } from "../src/feed.js";
+import { canonical } from "../src/names.js";
+import {
+  build,
+  builtRows,
+  type Contract,
+  readContract,
+} from "../src/pipeline.js";
 import { csv } from "../src/readers.js";
 import { CASCADE, OWL, parseTurtle, SKOS } from "../src/rdf.js";
 import { keyed, type SeriesRows, toRdf } from "../src/rows.js";
@@ -12,6 +20,10 @@ import { refusal, releaseFolder } from "./release-folder.js";
 const ROOT = join(import.meta.dirname, "..", "..", "..");
 const FOLDER = join(ROOT, "builders", "regenstrief-loinc");
 const FIXTURE = join(FOLDER, "fixtures", "release");
+/** The vocabulary's lab headings map and its app codes, copied, so an edit to the vocabulary's turns nothing here red. */
+const VOCABULARY_COPY = join(FOLDER, "fixtures", "vocabulary");
+const SIBLING = join(ROOT, "..", "cascade-vocabulary");
+const MAP_TITLE = "cascade-vocabulary/maps/lab-headings.ttl";
 
 const NAMES = "urn:uuid:b6ba7e56-1361-4d73-abef-42efe31e6943";
 const STATUS = "urn:uuid:8caff025-8214-4910-81d7-16dfac334dae";
@@ -371,11 +383,26 @@ const copies: [what: string, rows: string[], expected: Member[]][] = [
  */
 describe("Lab codes and panels from Regenstrief's LOINC · builders/regenstrief-loinc", () => {
   let base: Map<string, SeriesRows>;
+  let live: Contract;
+  let removeCopy: () => Promise<void>;
 
   before(async () => {
-    contract = await readContract(ROOT);
+    live = await readContract(ROOT);
+    const { folder, remove } = await releaseFolder();
+    removeCopy = remove;
+    await cp(
+      join(live.vocabulary.folder, "ontologies"),
+      join(folder, "ontologies"),
+      { recursive: true },
+    );
+    await cp(
+      join(VOCABULARY_COPY, "lab-headings.ttl"),
+      join(folder, "maps", "lab-headings.ttl"),
+    );
+    contract = await readContract(ROOT, folder);
     base = await built({});
   });
+  after(() => removeCopy());
 
   describe("given a line LOINC would not write", () => {
     for (const [what, file, from, to, reason] of refused)
@@ -528,7 +555,7 @@ describe("Lab codes and panels from Regenstrief's LOINC · builders/regenstrief-
         parseTurtle(
           await readFile(
             join(
-              contract.vocabulary.folder,
+              live.vocabulary.folder,
               "tests",
               "table-versions",
               "panel-members-1.ttl",
@@ -633,12 +660,7 @@ describe("Lab codes and panels from Regenstrief's LOINC · builders/regenstrief-
     before(async () => {
       const [header, ...lines] = (
         await readFile(
-          join(
-            contract.vocabulary.folder,
-            "tests",
-            "lab-headings",
-            "cascade-workbench-codes.tsv",
-          ),
+          join(VOCABULARY_COPY, "cascade-workbench-codes.tsv"),
           "utf8",
         )
       )
@@ -706,9 +728,10 @@ describe("Lab codes and panels from Regenstrief's LOINC · builders/regenstrief-
         "30395-8": "Blood count",
         "3094-0": "Kidney",
         "3097-3": "Kidney",
+        "5895-7": "Blood clotting",
         "6301-6": "Blood clotting",
       });
-      assert.equal(base.get(HEADINGS)!.rows.size, 11);
+      assert.equal(base.get(HEADINGS)!.rows.size, 12);
     });
 
     it("gives no row to a code no rule places", () => {
@@ -724,9 +747,9 @@ describe("Lab codes and panels from Regenstrief's LOINC · builders/regenstrief-
       assert.ok(!headingsOf(rows).has("6301-6"));
     });
 
-    it("gives no row to a retired code its fields would place", () => {
-      assert.equal(headingsOf(base).get("6301-6"), "Blood clotting");
-      assert.ok(!headingsOf(base).has("5895-7"), "5895-7 is of COAG");
+    it("places a deprecated code, as the names series names it", () => {
+      assert.ok(namedCodes(base).has("5895-7"));
+      assert.equal(headingsOf(base).get("5895-7"), "Blood clotting");
     });
 
     it("gives no row to a code with a third party's notice", async () => {
@@ -803,7 +826,21 @@ describe("Lab codes and panels from Regenstrief's LOINC · builders/regenstrief-
       try {
         const rows = await built({}, using);
         assert.ok(!headingsOf(rows, using).has("6301-6"));
-        assert.equal(headingsOf(rows, using).size, 10);
+        assert.equal(headingsOf(rows, using).size, 11);
+      } finally {
+        await remove();
+      }
+    });
+
+    it("reads a triple the map states twice as one", async () => {
+      const { using, remove } = await withRules(
+        "[] a cascade:LabHeadingRule ; cascade:headingStep 1, 1 ; cascade:whenCode loinc:6301-6, loinc:6301-6 ; cascade:givesHeading cascade:LabHeadingKidney .",
+      );
+      try {
+        assert.equal(
+          headingsOf(await built({}, using), using).get("6301-6"),
+          "Kidney",
+        );
       } finally {
         await remove();
       }
@@ -813,34 +850,38 @@ describe("Lab codes and panels from Regenstrief's LOINC · builders/regenstrief-
       [
         "a rule keyed on a field it does not read",
         '[] a cascade:LabHeadingRule ; cascade:headingStep 5 ; cascade:whenProperty "MCnc" ; cascade:givesHeading cascade:LabHeadingKidney .',
-        /on https:\/\/ns\.cascadeprotocol\.org\/cascade#whenProperty, which this builder does not read/,
+        /keys the rule \(step 5, giving \S+LabHeadingKidney\) on https:\/\/ns\.cascadeprotocol\.org\/cascade#whenProperty, which this builder does not read/,
       ],
       [
         "a rule keyed on a code that is no LOINC code",
         "[] a cascade:LabHeadingRule ; cascade:headingStep 1 ; cascade:whenCode <urn:x:6301-6> ; cascade:givesHeading cascade:LabHeadingKidney .",
-        /on urn:x:6301-6, which is no LOINC code/,
+        /keys the rule \(step 1, code urn:x:6301-6, giving \S+LabHeadingKidney\) on urn:x:6301-6, which is no LOINC code/,
       ],
       [
         "a rule keyed on nothing",
         "[] a cascade:LabHeadingRule ; cascade:headingStep 5 ; cascade:givesHeading cascade:LabHeadingKidney .",
-        /on nothing/,
+        /keys the rule \(step 5, giving \S+LabHeadingKidney\) on nothing/,
       ],
       [
         "a rule with two steps",
         '[] a cascade:LabHeadingRule ; cascade:headingStep 4, 5 ; cascade:whenClass "UA" ; cascade:givesHeading cascade:LabHeadingKidney .',
-        /2 https:\/\/ns\.cascadeprotocol\.org\/cascade#headingStep/,
+        /gives the rule \(step 4, step 5, CLASS "UA", giving \S+LabHeadingKidney\) 2 https:\/\/ns\.cascadeprotocol\.org\/cascade#headingStep/,
       ],
       [
         "two rules giving one code two headings at one step",
         '[] a cascade:LabHeadingRule ; cascade:headingStep 4 ; cascade:whenClass "COAG" ; cascade:givesHeading cascade:LabHeadingKidney .',
-        /gives 6301-6 \S+LabHeadingBloodClotting and \S+LabHeadingKidney at one step/,
+        /gives \d+-\d \S+LabHeadingBloodClotting and \S+LabHeadingKidney at one step/,
       ],
     ];
     for (const [what, rule, reason] of unreadable)
       it(`fails on ${what}`, async () => {
         const { using, remove } = await withRules(rule);
         try {
-          await assert.rejects(built({}, using), reason);
+          await assert.rejects(built({}, using), (error: Error) => {
+            assert.match(error.message, reason);
+            assert.doesNotMatch(error.message, /BlankNode|_:/);
+            return true;
+          });
         } finally {
           await remove();
         }
@@ -860,6 +901,143 @@ describe("Lab codes and panels from Regenstrief's LOINC · builders/regenstrief-
       assert.match(unplaced[0]!, /step 1: code 2692-2 /);
       assert.doesNotMatch(unplaced[0]!, /"Glucose"/, "Glucose places 2345-7");
     });
+  });
+
+  describe("given a change to the vocabulary's lab headings map", () => {
+    const SERIES = [NAMES, STATUS, MEMBERS, HEADINGS];
+    let feed: Feed;
+    let removeOut: () => Promise<void>;
+
+    /** The contract with the map given in place of the copy's. */
+    const withMap = async (
+      turtle: string,
+    ): Promise<{ using: Contract; remove: () => Promise<void> }> => {
+      const { folder, remove } = await releaseFolder({
+        "maps/lab-headings.ttl": turtle,
+      });
+      await cp(
+        join(contract.vocabulary.folder, "ontologies"),
+        join(folder, "ontologies"),
+        { recursive: true },
+      );
+      return { using: await readContract(ROOT, folder), remove };
+    };
+
+    before(async () => {
+      const { folder, remove } = await releaseFolder();
+      removeOut = remove;
+      await build(contract, {
+        source: await readSource(FOLDER),
+        build: await loadBuild(ROOT, FOLDER),
+        release: FIXTURE,
+        label: "2.83",
+        feed: join(folder, "feed.ttl"),
+        out: join(folder, "out"),
+        now: "2026-12-18T00:00:00Z",
+      });
+      feed = await Feed.read(join(folder, "feed.ttl"));
+    });
+    after(() => removeOut());
+
+    it("names the map a headings version applied among its inputs, by its content", () => {
+      const input = feed.inputsOf(HEADINGS).get(MAP_TITLE);
+      assert.ok(
+        input !== undefined,
+        [...feed.inputsOf(HEADINGS).keys()].join(", "),
+      );
+      assert.equal(
+        input.checksum,
+        contract.vocabulary.mapChecksums().get(MAP_TITLE),
+      );
+    });
+
+    it("is built again when the map changes, with no new LOINC release or builder", async () => {
+      const builder = (await readSource(FOLDER)).builder.version;
+      assert.equal(
+        feed.unbuilt(SERIES, builder, undefined, {
+          now: contract.vocabulary.mapChecksums(),
+        }),
+        false,
+      );
+      const original = await readFile(
+        join(VOCABULARY_COPY, "lab-headings.ttl"),
+        "utf8",
+      );
+      const { using, remove } = await withMap(
+        `${original}\n[] a cascade:LabHeadingRule ; cascade:headingStep 1 ; cascade:whenCode loinc:6301-6 ; cascade:givesHeading cascade:LabHeadingKidney .\n`,
+      );
+      try {
+        const now = using.vocabulary.mapChecksums();
+        assert.equal(feed.unbuilt(SERIES, builder, undefined, { now }), true);
+        assert.equal(
+          feed.unbuilt(SERIES, builder, undefined, {
+            now,
+            seen: { [MAP_TITLE]: { checksum: now.get(MAP_TITLE)! } },
+          }),
+          false,
+          "a check that saw the map build nothing new",
+        );
+      } finally {
+        await remove();
+      }
+    });
+
+    it("is not built again for a map that says the same in other words", async () => {
+      const original = await readFile(
+        join(VOCABULARY_COPY, "lab-headings.ttl"),
+        "utf8",
+      );
+      const { using, remove } = await withMap(
+        original.replace(/^#.*$/gm, "").replaceAll(" ; ", " ;\r\n  "),
+      );
+      try {
+        assert.equal(
+          feed.unbuilt(
+            SERIES,
+            (await readSource(FOLDER)).builder.version,
+            undefined,
+            { now: using.vocabulary.mapChecksums() },
+          ),
+          false,
+        );
+      } finally {
+        await remove();
+      }
+    });
+  });
+
+  describe("given the vocabulary checked out beside this repository", () => {
+    it(
+      "has the copy of its lab headings map and app codes this repository's tests read",
+      { skip: !existsSync(join(SIBLING, "maps", "lab-headings.ttl")) },
+      async () => {
+        const rows = async (path: string): Promise<string[]> =>
+          (await readFile(path, "utf8"))
+            .split(/\r?\n/)
+            .filter((line) => line !== "");
+        assert.equal(
+          await canonical(contract.vocabulary.map("lab-headings")),
+          await canonical(
+            parseTurtle(
+              await readFile(join(SIBLING, "maps", "lab-headings.ttl"), "utf8"),
+              CASCADE,
+            ),
+          ),
+          `copy ${join(SIBLING, "maps", "lab-headings.ttl")} to ${VOCABULARY_COPY}`,
+        );
+        assert.deepEqual(
+          await rows(join(VOCABULARY_COPY, "cascade-workbench-codes.tsv")),
+          await rows(
+            join(
+              SIBLING,
+              "tests",
+              "lab-headings",
+              "cascade-workbench-codes.tsv",
+            ),
+          ),
+        );
+      },
+    );
   });
 
   describe("given the page LOINC announces versions on", () => {

@@ -29,6 +29,11 @@
   <urn:uuid:abeff441-6e39-853e-9755-a9eca5c3e7ab> <http://www.w3.org/2002/07/owl#annotatedSource> <http://loinc.org/rdf/10875-3> .
   <urn:uuid:abeff441-6e39-853e-9755-a9eca5c3e7ab> <http://www.w3.org/2002/07/owl#annotatedTarget> <https://ns.cascadeprotocol.org/cascade#LabHeadingUrine> .
   <urn:uuid:abeff441-6e39-853e-9755-a9eca5c3e7ab> <https://w3id.org/sssom/mapping_justification> <https://w3id.org/semapv/vocab/ManualMappingCuration> .
+  <urn:uuid:b68c76e2-8cab-8c07-a796-7fe17dddde42> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Axiom> .
+  <urn:uuid:b68c76e2-8cab-8c07-a796-7fe17dddde42> <http://www.w3.org/2002/07/owl#annotatedProperty> <http://purl.obolibrary.org/obo/RO_0002350> .
+  <urn:uuid:b68c76e2-8cab-8c07-a796-7fe17dddde42> <http://www.w3.org/2002/07/owl#annotatedSource> <http://loinc.org/rdf/5895-7> .
+  <urn:uuid:b68c76e2-8cab-8c07-a796-7fe17dddde42> <http://www.w3.org/2002/07/owl#annotatedTarget> <https://ns.cascadeprotocol.org/cascade#LabHeadingBloodClotting> .
+  <urn:uuid:b68c76e2-8cab-8c07-a796-7fe17dddde42> <https://w3id.org/sssom/mapping_justification> <https://w3id.org/semapv/vocab/ManualMappingCuration> .
   <urn:uuid:c3f5bbf6-20bb-895b-9618-127a4562e980> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Axiom> .
   <urn:uuid:c3f5bbf6-20bb-895b-9618-127a4562e980> <http://www.w3.org/2002/07/owl#annotatedProperty> <http://purl.obolibrary.org/obo/RO_0002350> .
   <urn:uuid:c3f5bbf6-20bb-895b-9618-127a4562e980> <http://www.w3.org/2002/07/owl#annotatedSource> <http://loinc.org/rdf/2160-0> .

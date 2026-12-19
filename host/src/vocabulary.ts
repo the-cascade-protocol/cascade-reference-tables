@@ -12,6 +12,9 @@ import {
 } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
+import { Refusal } from "./builder.js";
+import type { Input } from "./feed.js";
+import { canonical, documentNameOf, sha256 } from "./names.js";
 import {
   Graph,
   OWL,
@@ -44,6 +47,10 @@ export interface Resolved {
   readonly folder: string;
   readonly said: string;
   readonly recorded?: Recorded;
+  /** The commit a checkout beside this repository has checked out. */
+  readonly commit?: string;
+  /** The files under `maps/` a checkout beside this repository has uncommitted changes to. */
+  readonly changedMaps?: readonly string[];
 }
 
 /** `.cache/` can sit past Windows' path limit, which git honours only when told. */
@@ -68,9 +75,27 @@ export async function resolveVocabulary(
   const sibling = join(dirname(resolve(root)), SIBLING);
   if (existsSync(join(sibling, TERMS))) {
     const commit = await git(sibling, "rev-parse", "HEAD").catch(() => "");
+    const changedMaps =
+      commit === ""
+        ? []
+        : (
+            await git(
+              sibling,
+              "ls-files",
+              "--modified",
+              "--others",
+              "--exclude-standard",
+              "--",
+              MAPS,
+            )
+          )
+            .split("\n")
+            .filter((line) => line !== "");
     return {
       folder: sibling,
       said: `cascade-vocabulary: the sibling checkout ${sibling}${commit === "" ? "" : ` at ${commit.slice(0, 12)}`}`,
+      ...(commit === "" ? {} : { commit }),
+      ...(changedMaps.length === 0 ? {} : { changedMaps }),
     };
   }
   const record = join(root, "vocabulary.json");
@@ -208,6 +233,11 @@ export interface Kind {
   readonly rowShape: string;
 }
 
+/** The title a map takes among the inputs of a version built with it. */
+export function mapTitle(name: string): string {
+  return `cascade-vocabulary/${MAPS}/${name}.ttl`;
+}
+
 /** What the host reads from the vocabulary: the table kinds, their row shapes and the code systems. */
 export class Vocabulary {
   #spaces: { system: string; space: string }[] | undefined;
@@ -218,29 +248,78 @@ export class Vocabulary {
     readonly terms: Graph,
     readonly shapes: readonly Quad[],
     readonly maps: ReadonlyMap<string, readonly Quad[]>,
+    readonly mapInputs: ReadonlyMap<string, Input>,
+    readonly changedMaps: readonly string[],
   ) {}
 
-  static async read(folder: string): Promise<Vocabulary> {
+  /**
+   * The vocabulary in the folder. Each map is named by its canonical form, and by its address at the commit given
+   * when it has no uncommitted change.
+   */
+  static async read(
+    folder: string,
+    from: Pick<Resolved, "commit" | "changedMaps" | "recorded"> = {},
+  ): Promise<Vocabulary> {
     const read = async (file: string): Promise<Quad[]> =>
       parseTurtle(await readFile(join(folder, file), "utf8"), `${CASCADE}`);
+    const changedMaps = from.changedMaps ?? [];
+    const commit = from.commit ?? from.recorded?.commit;
     const maps = new Map<string, Quad[]>();
+    const mapInputs = new Map<string, Input>();
     if (existsSync(join(folder, MAPS)))
       for (const file of (await readdir(join(folder, MAPS))).sort())
-        if (file.endsWith(".ttl"))
-          maps.set(file.slice(0, -4), await read(join(MAPS, file)));
+        if (file.endsWith(".ttl")) {
+          const name = file.slice(0, -4);
+          const quads = await read(join(MAPS, file));
+          maps.set(name, quads);
+          const digest = sha256(await canonical(quads));
+          mapInputs.set(name, {
+            name: documentNameOf(digest),
+            title: mapTitle(name),
+            checksum: digest.toString("hex"),
+            ...(commit === undefined || changedMaps.includes(`${MAPS}/${file}`)
+              ? {}
+              : { source: `${REPOSITORY}/blob/${commit}/${MAPS}/${file}` }),
+          });
+        }
     return new Vocabulary(
       folder,
       new Graph(await read(TERMS)),
       await read(SHAPES),
       maps,
+      mapInputs,
+      changedMaps,
     );
   }
 
+  /** A map's triples; a map with uncommitted changes is refused, as no version could say which map it applied. */
   map(name: string): readonly Quad[] {
     const found = this.maps.get(name);
     if (found === undefined)
       throw new Error(`the vocabulary holds no map ${MAPS}/${name}.ttl`);
+    if (this.changedMaps.includes(`${MAPS}/${name}.ttl`))
+      throw new Refusal(
+        `${join(this.folder, MAPS, `${name}.ttl`)} has uncommitted changes; commit them, so the version can name the map it applied`,
+      );
     return found;
+  }
+
+  /** A map as an input of a version built with it. */
+  mapInput(name: string): Input {
+    const found = this.mapInputs.get(name);
+    if (found === undefined)
+      throw new Error(`the vocabulary holds no map ${MAPS}/${name}.ttl`);
+    return found;
+  }
+
+  /** Each map's checksum, by the title it takes among a version's inputs. */
+  mapChecksums(): Map<string, string> {
+    return new Map(
+      [...this.mapInputs.values()].map(({ title, checksum }) => [
+        title,
+        checksum,
+      ]),
+    );
   }
 
   declares(kind: string): boolean {

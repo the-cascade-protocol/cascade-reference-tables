@@ -1,0 +1,95 @@
+code	heading	class	component	system
+2093-3	Cholesterol		Cholesterol	
+13457-7	Cholesterol		Cholesterol.in LDL	
+18262-6	Cholesterol		Cholesterol.in LDL	
+2089-1	Cholesterol		Cholesterol.in LDL	
+2085-9	Cholesterol		Cholesterol.in HDL	
+2571-8	Cholesterol		Triglyceride	
+43396-1	Cholesterol		Cholesterol.non HDL	
+13458-5	Cholesterol		Cholesterol.in VLDL	
+9830-1	Cholesterol		Cholesterol.total/Cholesterol.in HDL	
+718-7	Blood count	HEM/BC		
+6690-2	Blood count	HEM/BC		
+777-3	Blood count	HEM/BC		
+789-8	Blood count	HEM/BC		
+4544-3	Blood count	HEM/BC		
+787-2	Blood count	HEM/BC		
+785-6	Blood count	HEM/BC		
+786-4	Blood count	HEM/BC		
+788-0	Blood count	HEM/BC		
+32623-1	Blood count	HEM/BC		
+751-8	Blood count	HEM/BC		
+770-8	Blood count	HEM/BC		
+731-0	Blood count	HEM/BC		
+736-9	Blood count	HEM/BC		
+742-7	Blood count	HEM/BC		
+5905-5	Blood count	HEM/BC		
+711-2	Blood count	HEM/BC		
+713-8	Blood count	HEM/BC		
+704-7	Blood count	HEM/BC		
+706-2	Blood count	HEM/BC		
+5902-2	Blood clotting	COAG		
+6301-6	Blood clotting	COAG		
+34714-6	Blood clotting	COAG		
+14979-9	Blood clotting	COAG		
+3173-2	Blood clotting	COAG		
+3255-7	Blood clotting	COAG		
+48065-7	Blood clotting	COAG		
+48066-5	Blood clotting	COAG		
+62292-8	Vitamins and iron		Calcidiol+ercalcidiol	
+1989-3	Vitamins and iron		Calcidiol	
+2276-4	Vitamins and iron		Ferritin	
+2498-4	Vitamins and iron		Iron	
+2500-7	Vitamins and iron		Iron binding capacity	
+2502-3	Vitamins and iron		Iron saturation	
+2132-9	Vitamins and iron		Cobalamins	
+2284-8	Vitamins and iron		Folate	
+4548-4	Blood sugar		Hemoglobin A1c/Hemoglobin.total	
+2345-7	Blood sugar		Glucose	
+2339-0	Blood sugar		Glucose	
+3094-0	Kidney		Urea nitrogen	
+2160-0	Kidney		Creatinine	
+33914-3	Kidney		Glomerular filtration rate	
+48642-3	Kidney		Glomerular filtration rate	
+48643-1	Kidney		Glomerular filtration rate	
+62238-1	Kidney		Glomerular filtration rate	
+98979-8	Kidney		Glomerular filtration rate	
+2951-2	Salts and minerals		Sodium	
+2823-3	Salts and minerals		Potassium	
+2075-0	Salts and minerals		Chloride	
+2028-9	Salts and minerals		Carbon dioxide	
+17861-6	Salts and minerals		Calcium	
+2601-3	Salts and minerals		Magnesium	
+2777-1	Salts and minerals		Phosphate	
+2885-2	Liver		Protein	
+1751-7	Liver		Albumin	
+1975-2	Liver		Bilirubin	
+1968-7	Liver		Bilirubin.glucuronidated+Bilirubin.albumin bound	
+6768-6	Liver		Alkaline phosphatase	
+1920-8	Liver		Aspartate aminotransferase	
+1742-6	Liver		Alanine aminotransferase	
+2157-6	Heart and muscle		Creatine kinase	
+13969-1	Heart and muscle		Creatine kinase.MB	
+10839-9	Heart and muscle		Troponin I.cardiac	
+89579-7	Heart and muscle		Troponin I.cardiac	
+6598-7	Heart and muscle		Troponin T.cardiac	
+67151-1	Heart and muscle		Troponin T.cardiac	
+30934-4	Heart and muscle		Natriuretic peptide.B	
+33762-6	Heart and muscle		Natriuretic peptide.B prohormone N-Terminal	
+3016-3	Thyroid		Thyrotropin	
+3024-7	Thyroid		Thyroxine.free	
+3051-0	Thyroid		Triiodothyronine.free	
+20150-9	Lungs	PULM	Volume expired during 1.0 s of forced expiration	
+19868-9	Lungs	PULM	Forced vital capacity	
+19926-5	Lungs	PULM	Volume expired during 1.0 s of forced expiration/Forced vital capacity	
+5811-5	Urine	UA		Urine
+5803-2	Urine	UA		Urine
+5804-0	Urine	UA	Protein	Urine
+5792-7	Urine	UA	Glucose	Urine
+5799-2	Urine	UA		Urine
+5802-4	Urine	UA		Urine
+5671-3	Infections and screening	DRUG/TOX		
+5196-1	Infections and screening	MICRO		
+13955-0	Infections and screening	MICRO		
+56888-1	Infections and screening	MICRO		
+75622-1	Infections and screening	PANEL.MICRO		
