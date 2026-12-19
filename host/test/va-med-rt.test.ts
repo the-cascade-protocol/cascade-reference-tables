@@ -42,6 +42,7 @@ async function refused(xml: string): Promise<string> {
         }) as ReleaseFile,
       codeIri: (system, code) => `${system}/${code}`,
       concepts: () => new Map(),
+      map: () => [],
       genes: () => [],
       finding: () => undefined,
     };

@@ -13,7 +13,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { promisify } from "node:util";
-import { recordVocabulary, resolveVocabulary } from "../src/vocabulary.js";
+import { Refusal } from "../src/builder.js";
+import {
+  recordVocabulary,
+  resolveVocabulary,
+  Vocabulary,
+} from "../src/vocabulary.js";
 
 const run = promisify(execFile);
 const TERMS = join("ontologies", "cascade.ttl");
@@ -82,6 +87,56 @@ describe("Finding the vocabulary · host/src/vocabulary.ts", () => {
       );
       assert.equal(await readFile(join(found.folder, TERMS), "utf8"), "beside");
       assert.match(found.said, /the sibling checkout/);
+    });
+  });
+
+  describe("given a checkout beside it with a map it has not committed", () => {
+    it("refuses that map, and names the committed one by its commit", async () => {
+      const folder = await root("changed-map");
+      const beside = join(folder, "..", "cascade-vocabulary");
+      const git = (...args: string[]) =>
+        run("git", [
+          "-C",
+          beside,
+          "-c",
+          "user.name=test",
+          "-c",
+          "user.email=test@example.org",
+          ...args,
+        ]);
+      await mkdir(join(beside, "ontologies"), { recursive: true });
+      await mkdir(join(beside, "maps"), { recursive: true });
+      await writeFile(join(beside, TERMS), "");
+      await writeFile(join(beside, "ontologies", "cascade.shapes.ttl"), "");
+      await writeFile(join(beside, "maps", "kept.ttl"), "<urn:a> <urn:b> 1 .");
+      await writeFile(
+        join(beside, "maps", "edited.ttl"),
+        "<urn:a> <urn:b> 1 .",
+      );
+      await git("init", "--quiet", "--initial-branch=main");
+      await git("add", ".");
+      await git("commit", "--quiet", "-m", "maps");
+      const commit = (await git("rev-parse", "HEAD")).stdout.trim();
+      await writeFile(
+        join(beside, "maps", "edited.ttl"),
+        "<urn:a> <urn:b> 2 .",
+      );
+      const found = await resolveVocabulary(
+        folder,
+        join(scratch, "no-such-repository"),
+      );
+      const vocabulary = await Vocabulary.read(found.folder, found);
+      assert.throws(
+        () => vocabulary.map("edited"),
+        (error: Error) =>
+          error instanceof Refusal &&
+          /edited\.ttl has uncommitted changes/.test(error.message),
+      );
+      assert.equal(vocabulary.map("kept").length, 1);
+      assert.match(
+        vocabulary.mapInput("kept").source ?? "",
+        new RegExp(`/blob/${commit}/maps/kept\\.ttl$`),
+      );
     });
   });
 
