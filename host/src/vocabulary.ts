@@ -27,6 +27,7 @@ import {
 const run = promisify(execFile);
 const TERMS = "ontologies/cascade.ttl";
 const SHAPES = "ontologies/cascade.shapes.ttl";
+const MAPS = "maps";
 
 const REPOSITORY = "https://github.com/the-cascade-protocol/cascade-vocabulary";
 const SIBLING = "cascade-vocabulary";
@@ -216,16 +217,30 @@ export class Vocabulary {
     readonly folder: string,
     readonly terms: Graph,
     readonly shapes: readonly Quad[],
+    readonly maps: ReadonlyMap<string, readonly Quad[]>,
   ) {}
 
   static async read(folder: string): Promise<Vocabulary> {
     const read = async (file: string): Promise<Quad[]> =>
       parseTurtle(await readFile(join(folder, file), "utf8"), `${CASCADE}`);
+    const maps = new Map<string, Quad[]>();
+    if (existsSync(join(folder, MAPS)))
+      for (const file of (await readdir(join(folder, MAPS))).sort())
+        if (file.endsWith(".ttl"))
+          maps.set(file.slice(0, -4), await read(join(MAPS, file)));
     return new Vocabulary(
       folder,
       new Graph(await read(TERMS)),
       await read(SHAPES),
+      maps,
     );
+  }
+
+  map(name: string): readonly Quad[] {
+    const found = this.maps.get(name);
+    if (found === undefined)
+      throw new Error(`the vocabulary holds no map ${MAPS}/${name}.ttl`);
+    return found;
   }
 
   declares(kind: string): boolean {

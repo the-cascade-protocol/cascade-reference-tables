@@ -809,16 +809,42 @@ describe("Lab codes and panels from Regenstrief's LOINC · builders/regenstrief-
       }
     });
 
-    it("fails on a rule keyed on a field it does not read", async () => {
-      const { using, remove } = await withRules(
+    const unreadable: [what: string, rule: string, reason: RegExp][] = [
+      [
+        "a rule keyed on a field it does not read",
         '[] a cascade:LabHeadingRule ; cascade:headingStep 5 ; cascade:whenProperty "MCnc" ; cascade:givesHeading cascade:LabHeadingKidney .',
-      );
-      try {
-        await assert.rejects(built({}, using), /whenProperty/);
-      } finally {
-        await remove();
-      }
-    });
+        /on https:\/\/ns\.cascadeprotocol\.org\/cascade#whenProperty, which this builder does not read/,
+      ],
+      [
+        "a rule keyed on a code that is no LOINC code",
+        "[] a cascade:LabHeadingRule ; cascade:headingStep 1 ; cascade:whenCode <urn:x:6301-6> ; cascade:givesHeading cascade:LabHeadingKidney .",
+        /on urn:x:6301-6, which is no LOINC code/,
+      ],
+      [
+        "a rule keyed on nothing",
+        "[] a cascade:LabHeadingRule ; cascade:headingStep 5 ; cascade:givesHeading cascade:LabHeadingKidney .",
+        /on nothing/,
+      ],
+      [
+        "a rule with two steps",
+        '[] a cascade:LabHeadingRule ; cascade:headingStep 4, 5 ; cascade:whenClass "UA" ; cascade:givesHeading cascade:LabHeadingKidney .',
+        /2 https:\/\/ns\.cascadeprotocol\.org\/cascade#headingStep/,
+      ],
+      [
+        "two rules giving one code two headings at one step",
+        '[] a cascade:LabHeadingRule ; cascade:headingStep 4 ; cascade:whenClass "COAG" ; cascade:givesHeading cascade:LabHeadingKidney .',
+        /gives 6301-6 \S+LabHeadingBloodClotting and \S+LabHeadingKidney at one step/,
+      ],
+    ];
+    for (const [what, rule, reason] of unreadable)
+      it(`fails on ${what}`, async () => {
+        const { using, remove } = await withRules(rule);
+        try {
+          await assert.rejects(built({}, using), reason);
+        } finally {
+          await remove();
+        }
+      });
 
     it("names each rule that places no code of the release, as a finding", async () => {
       const findings: string[] = [];
@@ -829,7 +855,7 @@ describe("Lab codes and panels from Regenstrief's LOINC · builders/regenstrief-
         FIXTURE,
         findings,
       );
-      const unplaced = findings.filter((f) => f.includes("places no code"));
+      const unplaced = findings.filter((f) => f.includes("place no code"));
       assert.equal(unplaced.length, 1, findings.join("\n"));
       assert.match(unplaced[0]!, /step 1: code 2692-2 /);
       assert.doesNotMatch(unplaced[0]!, /"Glucose"/, "Glucose places 2345-7");

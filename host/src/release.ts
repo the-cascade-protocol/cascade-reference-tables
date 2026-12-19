@@ -49,6 +49,7 @@ export function releaseOf(
     },
     codeIri: (system, code) => vocabulary.codeIri(system, code),
     concepts: (scheme) => vocabulary.concepts(scheme),
+    map: (name) => vocabulary.map(name),
     genes: (series) => context.genes?.get(series) ?? [],
     finding: (text) => context.finding?.(text),
   };
