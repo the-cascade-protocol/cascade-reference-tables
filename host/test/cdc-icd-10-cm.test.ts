@@ -34,6 +34,7 @@ function release(order: string[][], conversions: string[][]): Release {
       }) as unknown as ReleaseFile,
     codeIri: (_system, code) => `${ICD}${code}`,
     concepts: () => new Map(),
+    map: () => [],
     genes: () => [],
     finding: () => undefined,
   };

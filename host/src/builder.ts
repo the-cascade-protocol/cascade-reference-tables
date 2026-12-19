@@ -1,3 +1,4 @@
+import type { Quad } from "./rdf.js";
 import type { CsvRow, JsonLine, Line, XmlElement } from "./readers.js";
 
 /** Input the contract refuses: the build writes nothing, and says why. */
@@ -36,6 +37,8 @@ export interface Release {
    * concept's IRI, as the pinned vocabulary states them.
    */
   concepts(scheme: string): ReadonlyMap<string, string>;
+  /** The triples of a map the pinned vocabulary holds, its `maps/<name>.ttl`. */
+  map(name: string): readonly Quad[];
   /** The genes (`cascade:coversGene`) the source declares for the series, sorted. */
   genes(series: string): readonly string[];
   /** Something a person should see on the pull request; the build goes on. */
