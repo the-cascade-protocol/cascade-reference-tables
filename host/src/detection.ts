@@ -6,7 +6,7 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { ReadableStream as WebReadableStream } from "node:stream/web";
 import { Refusal } from "./builder.js";
-import { Feed, type MapsNow } from "./feed.js";
+import { Feed } from "./feed.js";
 import {
   build,
   type BuildOptions,
@@ -76,9 +76,8 @@ function xsdDateTime(httpDate: string | null): string | undefined {
 
 /**
  * A conditional GET of each file of the source: `If-Modified-Since` its recorded `Last-Modified`. Nothing new when
- * every series has a version, one of them built by the builder at its present version and with the vocabulary's maps
- * as they are (`maps`, each checksum by its title), and every file answers 304, or 200 with a checksum recorded.
- * Otherwise every file is saved into the folder.
+ * every series has a version, one of them built by the builder at its present version, and every file answers 304, or
+ * 200 with a checksum recorded. Otherwise every file is saved into the folder.
  */
 export async function check(
   source: Source,
@@ -87,26 +86,15 @@ export async function check(
   folder: string,
   seen: Seen = { inputs: {} },
   now: string = new Date().toISOString(),
-  maps?: ReadonlyMap<string, string>,
 ): Promise<Checked> {
-  const mapsNow =
-    maps === undefined ? undefined : { now: maps, seen: seen.inputs };
   if (source.detectedBy === BY_ANNOUNCEMENT)
-    return checkAnnouncement(source, feed, fetchWith, mapsNow);
+    return checkAnnouncement(source, feed, fetchWith);
   if (source.detectedBy === `${TABLES}ReleaseApi`)
-    return checkReleaseApi(source, feed, fetchWith, folder, seen, mapsNow);
+    return checkReleaseApi(source, feed, fetchWith, folder, seen);
   if (source.detectedBy === `${TABLES}FolderListing`)
-    return checkFolderListing(
-      source,
-      feed,
-      fetchWith,
-      folder,
-      seen,
-      now,
-      mapsNow,
-    );
+    return checkFolderListing(source, feed, fetchWith, folder, seen, now);
   if (source.detectedBy === `${TABLES}DatedUrl`)
-    return checkDatedUrl(source, feed, fetchWith, folder, seen, now, mapsNow);
+    return checkDatedUrl(source, feed, fetchWith, folder, seen, now);
   if (source.detectedBy !== `${TABLES}ConditionalGet`)
     throw new Error(
       `the host cannot yet detect a release by ${source.detectedBy}`,
@@ -142,7 +130,6 @@ export async function check(
       source.series.map((series) => series.iri),
       source.builder.version,
       seen.builder,
-      mapsNow,
     );
     if (!changed && !unbuilt) {
       await rm(folder, { recursive: true, force: true });
@@ -189,14 +176,13 @@ function compareVersions(a: readonly number[], b: readonly number[]): number {
 
 /**
  * Reads the publisher's public page and downloads nothing. The newest version the page names by the source's pattern
- * is announced when it is newer than every version of the source's series in the feed, or when a map the series were
- * built with has changed. A page that cannot be read, or names no version, is an error, never nothing new.
+ * is announced when it is newer than every version of the source's series in the feed. A page that cannot be read, or
+ * names no version, is an error, never nothing new.
  */
 async function checkAnnouncement(
   source: Source,
   feed: Feed,
   fetchWith: Fetch,
-  maps?: MapsNow,
 ): Promise<Checked> {
   const { page, pattern } = source.announcement!;
   const response = await fetchWith(page);
@@ -220,12 +206,7 @@ async function checkAnnouncement(
     }),
   );
   return held.length > 0 &&
-    held.every((parts) => compareVersions(newest.parts, parts) <= 0) &&
-    (maps === undefined ||
-      !feed.mapsChanged(
-        source.series.map((series) => series.iri),
-        maps,
-      ))
+    held.every((parts) => compareVersions(newest.parts, parts) <= 0)
     ? { found: "nothing new" }
     : { found: "announced", version: newest.version };
 }
@@ -286,7 +267,6 @@ async function checkDatedUrl(
   folder: string,
   seen: Seen,
   now: string,
-  maps?: MapsNow,
 ): Promise<Checked> {
   if (source.dated.size === 0)
     throw new Error(`${source.label} has no file with a dated address`);
@@ -295,7 +275,6 @@ async function checkDatedUrl(
     source.series.map((series) => series.iri),
     source.builder.version,
     seen.builder,
-    maps,
   );
   const modified = new Map<string, string>();
   await mkdir(folder, { recursive: true });
@@ -387,7 +366,6 @@ async function checkReleaseApi(
   fetchWith: Fetch,
   folder: string,
   seen: Seen,
-  maps?: MapsNow,
 ): Promise<Checked> {
   const api = source.releaseApi ?? "";
   const response = await fetchWith(api);
@@ -403,7 +381,6 @@ async function checkReleaseApi(
     source.series.map((series) => series.iri),
     source.builder.version,
     seen.builder,
-    maps,
   );
   if (!unbuilt && held(source, feed, seen).has(release.fileName))
     return { found: "nothing new" };
@@ -508,7 +485,6 @@ async function checkFolderListing(
   folder: string,
   seen: Seen,
   now: string,
-  maps?: MapsNow,
 ): Promise<Checked> {
   const listing = source.listing!;
   const folders = inEffect(
@@ -549,7 +525,6 @@ async function checkFolderListing(
     source.series.map((series) => series.iri),
     source.builder.version,
     seen.builder,
-    maps,
   );
   const recorded = held(source, feed, seen);
   if (
@@ -588,7 +563,6 @@ export async function buildLatest(
     join(options.out, "release"),
     options.seen,
     options.now,
-    contract.vocabulary.mapChecksums(),
   ).catch(async (error: unknown) => {
     await writeChecked(
       options.out,

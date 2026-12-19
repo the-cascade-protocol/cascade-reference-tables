@@ -51,12 +51,6 @@ export interface Input {
   readonly source?: string;
 }
 
-/** The vocabulary's maps, each checksum by the title a version's input gives it, and what the last check saw. */
-export interface MapsNow {
-  readonly now: ReadonlyMap<string, string>;
-  readonly seen?: Readonly<Record<string, { readonly checksum: string }>>;
-}
-
 /** A new version, as the feed records it. */
 export interface NewVersion {
   readonly series: SeriesDescription;
@@ -145,15 +139,13 @@ export class Feed {
 
   /**
    * Whether a series has no version, or none of the series' current versions was built by the builder at this version
-   * and the last check did not see it build nothing new, or a map the current versions were built with has changed.
-   * A series whose rows a new builder leaves as they were gets no new version, so only that check records the builder
-   * built the release.
+   * and the last check did not see it build nothing new. A series whose rows a new builder leaves as they were gets no
+   * new version, so only that check records the builder built the release.
    */
   unbuilt(
     series: readonly string[],
     builderVersion: string,
     seenBuilder?: string,
-    maps?: MapsNow,
   ): boolean {
     const graph = this.graph;
     const current = series.map((iri) => this.current(iri));
@@ -163,25 +155,8 @@ export class Feed {
         !current.some(
           (version) =>
             graph.value(version!, `${TABLES}builderVersion`) === builderVersion,
-        )) ||
-      (maps !== undefined && this.mapsChanged(series, maps))
+        ))
     );
-  }
-
-  /**
-   * Whether a map that a current version of the series names among its inputs is now one that no current version
-   * names, and the last check did not see build nothing new.
-   */
-  mapsChanged(series: readonly string[], maps: MapsNow): boolean {
-    const applied = new Map<string, Set<string>>();
-    for (const iri of series)
-      for (const [title, { checksum }] of this.inputsOf(iri))
-        if (maps.now.has(title))
-          applied.set(title, (applied.get(title) ?? new Set()).add(checksum));
-    return [...applied].some(([title, checksums]) => {
-      const now = maps.now.get(title)!;
-      return !checksums.has(now) && maps.seen?.[title]?.checksum !== now;
-    });
   }
 
   /** The genes a version covers, sorted. */
