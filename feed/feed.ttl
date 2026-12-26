@@ -32,7 +32,7 @@
         <urn:uuid:cf861deb-999f-4f57-9cca-4b2cbe421bf4>,
         <urn:uuid:f110e5af-abb3-418f-9b24-ecbd1ffa5540>,
         <urn:uuid:f71f6797-48ec-4875-9b87-4cb1be1d9be0> ;
-    dct:modified "2026-10-23T21:37:53Z"^^xsd:dateTime ;
+    dct:modified "2026-12-26T13:29:13Z"^^xsd:dateTime ;
     dct:title "Cascade reference tables (DRAFT)" .
 
 <ni:///sha-256;1HVYVDYA4Qj1ivM5wrzvPHwgJ4DOHZauw9wp7o3dl44>
@@ -154,6 +154,12 @@
     dct:modified "2026-09-17T22:04:21Z"^^xsd:dateTime ;
     dct:title "CVX.txt" ;
     spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "efd2a6770f0f648ce76e10ac2889602b2ea8fa8ca4b63deb33ca883e7d0d7413" ] .
+
+<ni:///sha-256;A9k8e0AdlID841hA4S1WlY6hKR1LhxOZNpuakJE_fhw>
+    a prov:Entity ;
+    dct:modified "2026-12-21T05:03:01Z"^^xsd:dateTime ;
+    dct:title "hgvs4variation.txt.gz" ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "03d93c7b401d9480fce35840e12d56958ea1291d4b871399369b9a90913f7e1c" ] .
 
 <ni:///sha-256;APVPXRe01ilHrkl6HxYo1zJPSYAbD3TmT2VfbveQQK8>
     a prov:Entity ;
@@ -570,10 +576,37 @@
     sssom:subject_source_version "2026-10-05 (builder 7)" ;
     tables:builderVersion "7" .
 
+<ni:///sha-256;cDrc4B6NPB42kjCf-iv2xVXXdz4X2y2mL6CVA6zHmps>
+    a dcat:Dataset,
+        prov:Entity ;
+    adms:versionNotes "252 added, 0 removed, 1400 changed" ;
+    cascade:coversGene "EPCAM",
+        "MLH1",
+        "MSH2",
+        "MSH6",
+        "PMS2" ;
+    dcat:distribution <rows/3d7f6286575914d93fd13694fadf60e4a4d2462515b34644b90e007b340ab147.nq.gz> ;
+    dcat:version "2026-11" ;
+    dct:issued "2026-12-26T13:29:13Z"^^xsd:dateTime ;
+    pav:version "2026-11" ;
+    prov:specializationOf <urn:uuid:84a9f86a-f5e4-45b1-9e92-cd4ba027a389> ;
+    prov:wasAttributedTo <urn:uuid:bc79093c-0012-4626-ac27-5c25331e179a> ;
+    prov:wasDerivedFrom <ni:///sha-256;A9k8e0AdlID841hA4S1WlY6hKR1LhxOZNpuakJE_fhw>,
+        <ni:///sha-256;fDny2HXzzRzNLVaGYvBqffZH3ZH8D1GgcqdYsIAExy4> ;
+    prov:wasRevisionOf <ni:///sha-256;6mnT486k75FDg5cx6VunxG0CjZqOOFs7qHJGz8hCojo> ;
+    tables:builderVersion "2" .
+
 <ni:///sha-256;d1urREycYX7cfmz05fd1pQDwORlWVS9AsmNe9yCc7rA>
     a prov:Entity ;
     dct:title "LoincTable/MapTo.csv" ;
     spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "775bab444c9c617edc7e6cf4e5f775a500f0391956552f40b2635ef7209ceeb0" ] .
+
+<ni:///sha-256;fDny2HXzzRzNLVaGYvBqffZH3ZH8D1GgcqdYsIAExy4>
+    a prov:Entity ;
+    dct:modified "2026-11-05T05:05:03Z"^^xsd:dateTime ;
+    dct:source <https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/archive/variant_summary_2026-11.txt.gz> ;
+    dct:title "variant_summary_2026-11.txt.gz" ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "7c39f2d875f3cd1ccd2d568662f06a7df647dd91fc0f51a072a758b08004c72e" ] .
 
 <ni:///sha-256;fJrYuEp_DoVnGFM8vtDN_FGOMzM_fz8LPtFjTYoe6R4>
     a dcat:Dataset,
@@ -614,6 +647,21 @@
     sssom:mapping_tool_version "5" ;
     sssom:subject_source_version "2026-10-05 (builder 5)" ;
     tables:builderVersion "5" .
+
+<ni:///sha-256;iTj0O37oKGqZlYtqetMdd-jTd75Rmygac2WhLXpCmxU>
+    a dcat:Dataset,
+        prov:Entity ;
+    adms:versionNotes "252 added, 0 removed, 183 changed" ;
+    dcat:distribution <rows/89f9e8aea6708f44c77ed9a0e1204d5349e82a7ff69098d71cca553263c80c26.nq.gz> ;
+    dcat:version "2026-11" ;
+    dct:issued "2026-12-26T13:29:13Z"^^xsd:dateTime ;
+    pav:version "2026-11" ;
+    prov:specializationOf <urn:uuid:1653be1a-b871-4e0f-8c22-f13bbbf1b6d6> ;
+    prov:wasAttributedTo <urn:uuid:bc79093c-0012-4626-ac27-5c25331e179a> ;
+    prov:wasDerivedFrom <ni:///sha-256;A9k8e0AdlID841hA4S1WlY6hKR1LhxOZNpuakJE_fhw>,
+        <ni:///sha-256;fDny2HXzzRzNLVaGYvBqffZH3ZH8D1GgcqdYsIAExy4> ;
+    prov:wasRevisionOf <ni:///sha-256;D-IKWuVOF_P4Eecw6p5HEgT8FzT6MD79FklGPdiAs4c> ;
+    tables:builderVersion "2" .
 
 <ni:///sha-256;jtNRwp88tWvt644ry4-laTH41-uI4igNyXctfT6xaXc>
     a prov:Entity ;
@@ -860,6 +908,13 @@
     dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
     spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "39014a19821b949a65cb6d84577f944e7482593def164f4658b96f1bd7d0ff89" ] .
 
+<rows/3d7f6286575914d93fd13694fadf60e4a4d2462515b34644b90e007b340ab147.nq.gz>
+    a dcat:Distribution ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <rows/3d7f6286575914d93fd13694fadf60e4a4d2462515b34644b90e007b340ab147.nq.gz> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "3d7f6286575914d93fd13694fadf60e4a4d2462515b34644b90e007b340ab147" ] .
+
 <rows/4586b35dabebacc1ff9b95271d4eeead3b37df1140101383683542b88cec7acf.nq.gz>
     a dcat:Distribution ;
     dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
@@ -950,6 +1005,13 @@
     dcat:downloadURL <rows/86bbb17c89fb68ec417ecee42074ca0c398af489f88e17cf8eca9005f07b729d.nq.gz> ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
     spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "86bbb17c89fb68ec417ecee42074ca0c398af489f88e17cf8eca9005f07b729d" ] .
+
+<rows/89f9e8aea6708f44c77ed9a0e1204d5349e82a7ff69098d71cca553263c80c26.nq.gz>
+    a dcat:Distribution ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <rows/89f9e8aea6708f44c77ed9a0e1204d5349e82a7ff69098d71cca553263c80c26.nq.gz> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "89f9e8aea6708f44c77ed9a0e1204d5349e82a7ff69098d71cca553263c80c26" ] .
 
 <rows/8bdab49dedcdb831167d58cd2cbf4273cd98476eefa45b9bd6fbaa96ea64d721.nq.gz>
     a dcat:Distribution ;
@@ -1110,9 +1172,10 @@
     a cascade:ReferenceSeries,
         dcat:Dataset ;
     cascade:tableKind cascade:CodeNames ;
-    dcat:hasCurrentVersion <ni:///sha-256;D-IKWuVOF_P4Eecw6p5HEgT8FzT6MD79FklGPdiAs4c> ;
+    dcat:hasCurrentVersion <ni:///sha-256;iTj0O37oKGqZlYtqetMdd-jTd75Rmygac2WhLXpCmxU> ;
     dcat:hasVersion <ni:///sha-256;D-IKWuVOF_P4Eecw6p5HEgT8FzT6MD79FklGPdiAs4c>,
-        <ni:///sha-256;VIf0Nkcq8y_q_E4BCgLWyvnbGB-e90qEiHPPVUuBM04> ;
+        <ni:///sha-256;VIf0Nkcq8y_q_E4BCgLWyvnbGB-e90qEiHPPVUuBM04>,
+        <ni:///sha-256;iTj0O37oKGqZlYtqetMdd-jTd75Rmygac2WhLXpCmxU> ;
     dct:bibliographicCitation "Source: ClinVar, National Center for Biotechnology Information, U.S. National Library of Medicine; Landrum MJ et al., Nucleic Acids Res. 2018;46(D1):D1062-D1067, PMID 29165669. NCBI places no restrictions on the use or distribution of the data. Some submitters may claim patent, copyright, or other intellectual property rights in all or a portion of the data, which NCBI is not in a position to assess. ClinVar data is not intended for direct diagnostic use or medical decision-making without review by a genetics professional." ;
     dct:license <https://www.ncbi.nlm.nih.gov/home/about/policies/> ;
     dct:publisher <https://ror.org/02meqm098> ;
@@ -1205,9 +1268,10 @@
     a cascade:ReferenceSeries,
         dcat:Dataset ;
     cascade:tableKind cascade:VariantClassifications ;
-    dcat:hasCurrentVersion <ni:///sha-256;6mnT486k75FDg5cx6VunxG0CjZqOOFs7qHJGz8hCojo> ;
+    dcat:hasCurrentVersion <ni:///sha-256;cDrc4B6NPB42kjCf-iv2xVXXdz4X2y2mL6CVA6zHmps> ;
     dcat:hasVersion <ni:///sha-256;4g2HI-n2y8OLnc1DFChcgrsoq7RUOKOcGiwHJOFKUik>,
-        <ni:///sha-256;6mnT486k75FDg5cx6VunxG0CjZqOOFs7qHJGz8hCojo> ;
+        <ni:///sha-256;6mnT486k75FDg5cx6VunxG0CjZqOOFs7qHJGz8hCojo>,
+        <ni:///sha-256;cDrc4B6NPB42kjCf-iv2xVXXdz4X2y2mL6CVA6zHmps> ;
     dct:bibliographicCitation "Source: ClinVar, National Center for Biotechnology Information, U.S. National Library of Medicine; Landrum MJ et al., Nucleic Acids Res. 2018;46(D1):D1062-D1067, PMID 29165669. NCBI places no restrictions on the use or distribution of the data. Some submitters may claim patent, copyright, or other intellectual property rights in all or a portion of the data, which NCBI is not in a position to assess. ClinVar data is not intended for direct diagnostic use or medical decision-making without review by a genetics professional." ;
     dct:license <https://www.ncbi.nlm.nih.gov/home/about/policies/> ;
     dct:publisher <https://ror.org/02meqm098> ;
