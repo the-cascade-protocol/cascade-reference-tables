@@ -81,6 +81,13 @@ export interface TermTypeRow {
   readonly termType: string;
 }
 
+/** A row of a code classes kind: the code and the class its publisher puts it in. */
+export interface CodeClassRow {
+  readonly series: string;
+  readonly subject: string;
+  readonly codeClass: string;
+}
+
 /** A row of a variant classifications kind: a variation, its expressions and what its source says of it. */
 export interface ClassificationRow {
   readonly series: string;
@@ -100,6 +107,7 @@ export type Row =
   | NamesRow
   | StatusRow
   | TermTypeRow
+  | CodeClassRow
   | ClassificationRow;
 
 /** A builder's `build.ts` exports this as its default. */

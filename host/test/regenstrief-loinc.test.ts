@@ -387,7 +387,7 @@ const copies: [what: string, rows: string[], expected: Member[]][] = [
 ];
 
 /**
- * The builder reads a LOINC release a person downloaded: code names, code status and panel members. LOINC's licence
+ * The builder reads a LOINC release a person downloaded: code names, classes, status and panel members. LOINC's licence
  * shapes it: nothing carrying a third party's copyright notice is published, and no field is edited.
  */
 describe("Lab codes and panels from Regenstrief's LOINC · builders/regenstrief-loinc", () => {

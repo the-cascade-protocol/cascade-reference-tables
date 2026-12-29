@@ -33,3 +33,9 @@
     rdfs:label "Regenstrief LOINC panel members" ;
     cascade:tableKind cascade:PanelMembers ;
     dct:source <urn:uuid:624de99d-c275-433e-9ff1-5f1eaa65abe9> .
+
+<urn:uuid:021c0736-d2b0-4ddf-bb94-397f60167e0c> a cascade:ReferenceSeries ;
+    rdfs:label "Regenstrief LOINC code classes" ;
+    dct:description "Each code the LOINC names series names, with its CLASSTYPE as LOINC states it (cascade:codeClass): 1 laboratory, 2 clinical, 3 claims attachments, 4 surveys. It holds the codes of classes 1 and 2, holds a code of class 3 or 4 only as a member of a panel, and leaves out every code with an external copyright notice. A code with no row has a class this table does not give: unknown, never \"not a laboratory test\"." ;
+    cascade:tableKind cascade:CodeClasses ;
+    dct:source <urn:uuid:624de99d-c275-433e-9ff1-5f1eaa65abe9> .

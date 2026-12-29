@@ -267,6 +267,10 @@ tables:SeriesDeclarationShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1
     ] , [
+        sh:path dct:description ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] , [
         sh:path cascade:coversGene ;
         sh:datatype xsd:string ;
         sh:minLength 1 ;

@@ -223,6 +223,7 @@ export async function readSource(folder: string): Promise<Source> {
       .map((series) => ({
         iri: series,
         label: value(series, `${RDFS}label`),
+        description: value(series, `${DCT}description`),
         kind: value(series, `${CASCADE}tableKind`),
         source: iri,
         license: value(iri, `${DCT}license`),

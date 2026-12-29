@@ -18,7 +18,7 @@ import {
 } from "./rdf.js";
 
 export type Form =
-  "mapping" | "names" | "status" | "termType" | "classification";
+  "mapping" | "names" | "status" | "termType" | "codeClass" | "classification";
 
 /** A row as RDF: its key, the subject every one of its triples is about. */
 export interface RdfRow {
@@ -149,6 +149,14 @@ export function toRdf(row: Row): RdfRow {
       key: row.subject,
       triples: [
         triple(row.subject, `${CASCADE}termType`, literal(row.termType)),
+      ],
+    };
+  if ("codeClass" in row)
+    return {
+      form: "codeClass",
+      key: row.subject,
+      triples: [
+        triple(row.subject, `${CASCADE}codeClass`, literal(row.codeClass)),
       ],
     };
   return {

@@ -3,5 +3,5 @@
 
 <urn:uuid:c5a78758-ff08-4f42-88cb-5fb4e9065e64> a tables:Builder ;
     rdfs:label "regenstrief-loinc" ;
-    tables:builderVersion "2" ;
+    tables:builderVersion "3" ;
     tables:builds <urn:uuid:624de99d-c275-433e-9ff1-5f1eaa65abe9> .
