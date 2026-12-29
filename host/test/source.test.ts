@@ -141,6 +141,12 @@ const changes: [
   ],
   [
     "builders/cdc-cvx",
+    "a series described twice",
+    "INSERT { ?s dct:description 'one', 'two' } WHERE { ?s a cascade:ReferenceSeries }",
+    "A source fills at least one series, each a urn:uuid: with one name and one table kind.",
+  ],
+  [
+    "builders/cdc-cvx",
     "a licence the tables do not list",
     licensed("https://publisher.example/licence"),
     "A source names its one licence, one the tables list.",

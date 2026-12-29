@@ -2,7 +2,13 @@ import assert from "node:assert/strict";
 import { cp, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { before, describe, it } from "node:test";
-import { builtRows, type Contract, readContract } from "../src/pipeline.js";
+import { Feed } from "../src/feed.js";
+import {
+  build,
+  builtRows,
+  type Contract,
+  readContract,
+} from "../src/pipeline.js";
 import { csv } from "../src/readers.js";
 import { CASCADE, OWL, parseTurtle, SKOS } from "../src/rdf.js";
 import { keyed, type SeriesRows, toRdf } from "../src/rows.js";
@@ -16,6 +22,7 @@ const FIXTURE = join(FOLDER, "fixtures", "release");
 const NAMES = "urn:uuid:b6ba7e56-1361-4d73-abef-42efe31e6943";
 const STATUS = "urn:uuid:8caff025-8214-4910-81d7-16dfac334dae";
 const MEMBERS = "urn:uuid:bc968e29-9f45-4160-b910-a70a06bbca9c";
+const CLASSES = "urn:uuid:021c0736-d2b0-4ddf-bb94-397f60167e0c";
 const DCT = "http://purl.org/dc/terms/";
 const TERMS = "LoincTable/Loinc.csv";
 const MAP_TO = "LoincTable/MapTo.csv";
@@ -97,6 +104,17 @@ function membersOf(rows: Map<string, SeriesRows>): Member[] {
         a.sequence - b.sequence ||
         a.member.localeCompare(b.member),
     );
+}
+
+/** Each class the rows give each code. */
+function classesOf(rows: Map<string, SeriesRows>): Map<string, string[]> {
+  const found = new Map<string, string[]>();
+  for (const q of rows.get(CLASSES)!.triples()) {
+    assert.equal(q.predicate.value, `${CASCADE}codeClass`);
+    const code = codeOf(q.subject.value);
+    found.set(code, [...(found.get(code) ?? []), q.object.value]);
+  }
+  return found;
 }
 
 /** The label of each named code. */
@@ -270,6 +288,15 @@ const refused: [
   ],
 ];
 
+refused.push([
+  "a CLASSTYPE outside 1 to 4 on a code it ships",
+  TERMS,
+  '"8462-4","2"',
+  '"8462-4","5"',
+  (text) =>
+    `${TERMS} line ${lineOf(text, '"8462-4"')} gives 8462-4 the CLASSTYPE "5", which is not 1, 2, 3 or 4`,
+]);
+
 /** A change of one place in a release file, and what it should leave out of the rows. */
 const noticed: [
   what: string,
@@ -360,7 +387,7 @@ const copies: [what: string, rows: string[], expected: Member[]][] = [
 ];
 
 /**
- * The builder reads a LOINC release a person downloaded: code names, code status and panel members. LOINC's licence
+ * The builder reads a LOINC release a person downloaded: code names, classes, status and panel members. LOINC's licence
  * shapes it: nothing carrying a third party's copyright notice is published, and no field is edited.
  */
 describe("Lab codes and panels from Regenstrief's LOINC · builders/regenstrief-loinc", () => {
@@ -433,6 +460,14 @@ describe("Lab codes and panels from Regenstrief's LOINC · builders/regenstrief-
 
     it("leaves out the panel and its name when the panel itself carries one", () => {
       leavesOut("a notice on the panel itself");
+    });
+
+    it("gives a code with a notice no class", () => {
+      const classes = classesOf(base);
+      assert.deepEqual(
+        ["33726-1", "72110-0"].filter((code) => classes.has(code)),
+        [],
+      );
     });
 
     it("leaves out nothing else", () => {
@@ -558,6 +593,110 @@ describe("Lab codes and panels from Regenstrief's LOINC · builders/regenstrief-
         new Map(made.map((m) => [m.key, keyed(m.triples).get(m.key)])),
         vector,
       );
+    });
+  });
+
+  describe("given each code's class", () => {
+    it("gives a laboratory code 1, a clinical code 2 and a panel member of a survey 4", () => {
+      const classes = classesOf(base);
+      assert.deepEqual(
+        ["2160-0", "8480-6", "45399-3"].map((code) => classes.get(code)),
+        [["1"], ["2"], ["4"]],
+      );
+    });
+
+    it("gives every code the names carry one class, and no other code one", () => {
+      const classes = classesOf(base);
+      assert.deepEqual(
+        [...classes.keys()].sort(),
+        [...namedCodes(base)].sort(),
+      );
+      assert.deepEqual(
+        [...classes].filter(([, stated]) => stated.length !== 1),
+        [],
+      );
+    });
+
+    it("names a class row as the vocabulary's code-classes-1.ttl does", async () => {
+      const vector = keyed(
+        parseTurtle(
+          await readFile(
+            join(
+              contract.vocabulary.folder,
+              "tests",
+              "table-versions",
+              "code-classes-1.ttl",
+            ),
+            "utf8",
+          ),
+          "http://example/",
+        ),
+      );
+      const made = [
+        ["2160-0", "1"],
+        ["8480-6", "2"],
+        ["72109-2", "4"],
+      ].map(([code, codeClass]) =>
+        toRdf({
+          series: CLASSES,
+          subject: `${CODE_STEM}${code}`,
+          codeClass: codeClass!,
+        }),
+      );
+      assert.deepEqual(
+        new Map(made.map((m) => [m.key, keyed(m.triples).get(m.key)])),
+        vector,
+      );
+    });
+  });
+
+  describe("given the fixture release built into a feed", () => {
+    let feed: Feed;
+    let shown: string;
+
+    before(async () => {
+      const { folder, remove } = await releaseFolder();
+      try {
+        await build(contract, {
+          source: await readSource(FOLDER),
+          build: await loadBuild(ROOT, FOLDER),
+          release: FIXTURE,
+          label: "2.83",
+          feed: join(folder, "feed.ttl"),
+          out: join(folder, "out"),
+          now: "2026-12-29T00:00:00Z",
+        });
+        feed = await Feed.read(join(folder, "feed.ttl"));
+        shown = await readFile(join(folder, "out", "differences.md"), "utf8");
+      } finally {
+        await remove();
+      }
+    });
+
+    it("offers the class series with LOINC's credit and licence, saying what it holds and leaves out", () => {
+      const stated = (series: string, predicate: string) =>
+        feed.graph.value(series, predicate);
+      assert.equal(
+        stated(CLASSES, `${CASCADE}tableKind`),
+        `${CASCADE}CodeClasses`,
+      );
+      for (const predicate of ["bibliographicCitation", "license"])
+        assert.equal(
+          stated(CLASSES, `${DCT}${predicate}`),
+          stated(NAMES, `${DCT}${predicate}`),
+        );
+      const description = stated(CLASSES, `${DCT}description`) ?? "";
+      for (const said of [
+        "cascade:codeClass",
+        "1 laboratory, 2 clinical, 3 claims attachments, 4 surveys",
+        "external copyright notice",
+        "unknown",
+      ])
+        assert.ok(description.includes(said), `not said: ${said}`);
+    });
+
+    it("shows a class row's code and class in the differences", () => {
+      assert.ok(shown.includes("- `2160-0`: class 1"), shown.slice(0, 2000));
     });
   });
 

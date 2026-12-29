@@ -3,6 +3,7 @@ import { type Build, Refusal } from "../../host/src/builder.js";
 const NAMES = "urn:uuid:b6ba7e56-1361-4d73-abef-42efe31e6943";
 const STATUS = "urn:uuid:8caff025-8214-4910-81d7-16dfac334dae";
 const MEMBERS = "urn:uuid:bc968e29-9f45-4160-b910-a70a06bbca9c";
+const CLASSES = "urn:uuid:021c0736-d2b0-4ddf-bb94-397f60167e0c";
 const LOINC = "https://ns.cascadeprotocol.org/cascade#LOINC";
 const HAS_MEMBER = "http://purl.obolibrary.org/obo/RO_0002351";
 const CURATED = "https://w3id.org/semapv/vocab/ManualMappingCuration";
@@ -13,6 +14,8 @@ const PANELS = "AccessoryFiles/PanelsAndForms/PanelsAndForms.csv";
 
 /** The CLASSTYPEs whose codes and panels ship: laboratory and clinical. Claims attachments and surveys do not. */
 const SHIPPED_CLASSES = new Set(["1", "2"]);
+
+const CLASS_TYPES = new Set(["1", "2", "3", "4"]);
 
 const RETIRED = new Map([
   ["ACTIVE", false],
@@ -52,8 +55,8 @@ interface Copy {
 }
 
 /**
- * `Loinc.csv` gives the names and statuses of the codes, `MapTo.csv` what retires them, and `PanelsAndForms.csv` the
- * panels. LOINC's own fields are written as they are, and what carries a third party's copyright notice is left out:
+ * `Loinc.csv` gives the names, classes and statuses of the codes, `MapTo.csv` what retires them, and
+ * `PanelsAndForms.csv` the panels. LOINC's own fields are written as they are, and what carries a third party's copyright notice is left out:
  * a code with a notice, and a panel that has, or whose rows (in any copy of it) or members have, one. A retired code's
  * replacement is written only when this build names the replacement, so no relation points at an unnamed code.
  *
@@ -178,6 +181,15 @@ const build: Build = async function* (release) {
       subject: release.codeIri(LOINC, code),
       prefLabel: term.name,
       notation: code,
+    };
+    if (!CLASS_TYPES.has(term.classType))
+      throw new Refusal(
+        `${TERMS} line ${term.number} gives ${code} the CLASSTYPE "${term.classType}", which is not 1, 2, 3 or 4`,
+      );
+    yield {
+      series: CLASSES,
+      subject: release.codeIri(LOINC, code),
+      codeClass: term.classType,
     };
     const isRetired = RETIRED.get(term.status);
     if (isRetired === undefined)

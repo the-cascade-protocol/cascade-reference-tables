@@ -52,6 +52,8 @@ function formOf({ triples }: Group): Form {
     return "mapping";
   if (triples.some((t) => t.predicate.value === `${SKOS}prefLabel`))
     return "names";
+  if (triples.some((t) => t.predicate.value === `${CASCADE}codeClass`))
+    return "codeClass";
   return triples.some((t) => t.predicate.value === `${CASCADE}termType`)
     ? "termType"
     : "status";

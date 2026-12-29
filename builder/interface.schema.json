@@ -8,6 +8,7 @@
     { "$ref": "#/$defs/names" },
     { "$ref": "#/$defs/status" },
     { "$ref": "#/$defs/termType" },
+    { "$ref": "#/$defs/codeClass" },
     { "$ref": "#/$defs/classification" }
   ],
   "$defs": {
@@ -112,6 +113,16 @@
         "series": { "$ref": "#/$defs/iri" },
         "subject": { "$ref": "#/$defs/iri" },
         "termType": { "$ref": "#/$defs/text" }
+      }
+    },
+    "codeClass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["series", "subject", "codeClass"],
+      "properties": {
+        "series": { "$ref": "#/$defs/iri" },
+        "subject": { "$ref": "#/$defs/iri" },
+        "codeClass": { "$ref": "#/$defs/text" }
       }
     }
   }

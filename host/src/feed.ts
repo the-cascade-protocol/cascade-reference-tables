@@ -34,6 +34,8 @@ const GZIP = "https://www.iana.org/assignments/media-types/application/gzip";
 export interface SeriesDescription {
   readonly iri: string;
   readonly label: string;
+  /** Empty when the source declares none. */
+  readonly description: string;
   readonly kind: string;
   readonly source: string;
   readonly license: string;
@@ -240,6 +242,15 @@ export class Feed {
           `${DCT}bibliographicCitation`,
           literal(series.credit),
         ),
+        ...(series.description === ""
+          ? []
+          : [
+              triple(
+                series.iri,
+                `${DCT}description`,
+                literal(series.description),
+              ),
+            ]),
       );
     drop(series.iri, `${DCAT}hasCurrentVersion`);
     const v = version.iri;

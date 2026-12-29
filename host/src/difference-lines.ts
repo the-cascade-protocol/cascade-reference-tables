@@ -70,7 +70,7 @@ function classification(rows: readonly Quad[], labelOf: LabelOf): Line {
   };
 }
 
-/** A row by what it says: a mapping as source code, target code and predicate, names as code and label, status as code and status. */
+/** A row by what it says: a mapping as source code, target code and predicate, names as code and label, status as code and status, a class as code and class. */
 function line(rows: readonly Quad[], labelOf: LabelOf, whole = false): Line {
   if (rows.some((q) => CLASSIFICATION_PREDICATES.includes(q.predicate.value)))
     return classification(rows, labelOf);
@@ -100,6 +100,12 @@ function line(rows: readonly Quad[], labelOf: LabelOf, whole = false): Line {
       text: `\`${notation}\`: ${plain(label)}${whole && alternatives.length > 0 ? `, also called ${alternatives.map(plain).join("; ")}` : ""}`,
     };
   }
+  const [codeClass] = objectsOf(rows, `${CASCADE}codeClass`);
+  if (codeClass !== undefined)
+    return {
+      sort: [codeOf(subject)],
+      text: `${code(subject)}: class ${plain(codeClass)}`,
+    };
   const replacements = objectsOf(rows, `${DCT}isReplacedBy`).map(code);
   return {
     sort: [codeOf(subject)],
