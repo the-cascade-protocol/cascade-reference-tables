@@ -13,7 +13,8 @@
 <>
     a dcat:Catalog ;
     adms:status <http://purl.org/adms/status/UnderDevelopment> ;
-    dcat:dataset <urn:uuid:14f76251-2926-43ef-90c3-47101c1da3dd>,
+    dcat:dataset <urn:uuid:021c0736-d2b0-4ddf-bb94-397f60167e0c>,
+        <urn:uuid:14f76251-2926-43ef-90c3-47101c1da3dd>,
         <urn:uuid:1653be1a-b871-4e0f-8c22-f13bbbf1b6d6>,
         <urn:uuid:25623afd-6445-4394-8174-93ffacaea90e>,
         <urn:uuid:2f1d04ac-2101-4d15-8251-566846a14488>,
@@ -32,7 +33,7 @@
         <urn:uuid:cf861deb-999f-4f57-9cca-4b2cbe421bf4>,
         <urn:uuid:f110e5af-abb3-418f-9b24-ecbd1ffa5540>,
         <urn:uuid:f71f6797-48ec-4875-9b87-4cb1be1d9be0> ;
-    dct:modified "2026-10-23T21:37:53Z"^^xsd:dateTime ;
+    dct:modified "2026-12-29T23:27:58Z"^^xsd:dateTime ;
     dct:title "Cascade reference tables (DRAFT)" .
 
 <ni:///sha-256;1HVYVDYA4Qj1ivM5wrzvPHwgJ4DOHZauw9wp7o3dl44>
@@ -595,6 +596,21 @@
     sssom:subject_source_version "2026-10-05 (builder 2)" ;
     tables:builderVersion "2" .
 
+<ni:///sha-256;gjwAwUrM9v6BWgfhrO94lSDYA7g9HwJq0uW17b9pNVM>
+    a dcat:Dataset,
+        prov:Entity ;
+    adms:versionNotes "98011 added, 0 removed, 0 changed" ;
+    dcat:distribution <rows/c1cb3f050f833f03cf4d49c1fa5994a8fbb36169af1c9a34bb9e09d5ea5bf779.nq.gz> ;
+    dcat:version "2.83" ;
+    dct:issued "2026-12-29T23:27:58Z"^^xsd:dateTime ;
+    pav:version "2.83" ;
+    prov:specializationOf <urn:uuid:021c0736-d2b0-4ddf-bb94-397f60167e0c> ;
+    prov:wasAttributedTo <urn:uuid:c5a78758-ff08-4f42-88cb-5fb4e9065e64> ;
+    prov:wasDerivedFrom <ni:///sha-256;VEUbrr1ObxFu38RAJPxeoqAF4ypWrXJRTDEnjP-c59Q>,
+        <ni:///sha-256;XeFGPw_mXWyXhnFTtDFRoHzj-MiobeaB-Y4RAAgDKro>,
+        <ni:///sha-256;d1urREycYX7cfmz05fd1pQDwORlWVS9AsmNe9yCc7rA> ;
+    tables:builderVersion "3" .
+
 <ni:///sha-256;golhEaB3F5j-Jnd91L4ThPmKnc5zb8LKCCfvWYL-IIQ>
     a dcat:Dataset,
         prov:Entity,
@@ -1042,6 +1058,13 @@
     dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
     spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "bec718aeb92e4b2d572002dd796b30f2c99d61f76579589d403767764002b79c" ] .
 
+<rows/c1cb3f050f833f03cf4d49c1fa5994a8fbb36169af1c9a34bb9e09d5ea5bf779.nq.gz>
+    a dcat:Distribution ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <rows/c1cb3f050f833f03cf4d49c1fa5994a8fbb36169af1c9a34bb9e09d5ea5bf779.nq.gz> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
+    spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "c1cb3f050f833f03cf4d49c1fa5994a8fbb36169af1c9a34bb9e09d5ea5bf779" ] .
+
 <rows/db0bb45e5eddbc104bb606ba976c22e3542f3eeab5b9d124104ca6d4cdd0ca8d.nq.gz>
     a dcat:Distribution ;
     dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
@@ -1083,6 +1106,19 @@
     dcat:downloadURL <rows/f6f89f529344127842cc79b7924e1e91abe023b5c0dafee56f6b19cb96d8db15.nq.gz> ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-quads> ;
     spdx:checksum [ a spdx:Checksum ; spdx:algorithm spdx:checksumAlgorithm_sha256 ; spdx:checksumValue "f6f89f529344127842cc79b7924e1e91abe023b5c0dafee56f6b19cb96d8db15" ] .
+
+<urn:uuid:021c0736-d2b0-4ddf-bb94-397f60167e0c>
+    a cascade:ReferenceSeries,
+        dcat:Dataset ;
+    cascade:tableKind cascade:CodeClasses ;
+    dcat:hasCurrentVersion <ni:///sha-256;gjwAwUrM9v6BWgfhrO94lSDYA7g9HwJq0uW17b9pNVM> ;
+    dcat:hasVersion <ni:///sha-256;gjwAwUrM9v6BWgfhrO94lSDYA7g9HwJq0uW17b9pNVM> ;
+    dct:bibliographicCitation "This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc." ;
+    dct:description "Each code the LOINC names series names, with its CLASSTYPE as LOINC states it (cascade:codeClass): 1 laboratory, 2 clinical, 3 claims attachments, 4 surveys. It holds the codes of classes 1 and 2, holds a code of class 3 or 4 only as a member of a panel, and leaves out every code with an external copyright notice. A code with no row has a class this table does not give: unknown, never \"not a laboratory test\"." ;
+    dct:license <https://loinc.org/license/> ;
+    dct:publisher <https://ror.org/05f2ywb48> ;
+    dct:source <urn:uuid:624de99d-c275-433e-9ff1-5f1eaa65abe9> ;
+    rdfs:label "Regenstrief LOINC code classes" .
 
 <urn:uuid:11f8c90d-2a3f-45f4-992d-a6d8952c4834>
     a tables:Builder ;
