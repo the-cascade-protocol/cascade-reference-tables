@@ -1,3 +1,36 @@
+<urn:uuid:021c0736-d2b0-4ddf-bb94-397f60167e0c> {
+  <http://loinc.org/rdf/1007-4> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/100854-9> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/1009-0> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/10875-3> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/11491-6> <https://ns.cascadeprotocol.org/cascade#codeClass> "2" .
+  <http://loinc.org/rdf/15507-7> <https://ns.cascadeprotocol.org/cascade#codeClass> "2" .
+  <http://loinc.org/rdf/2160-0> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/2345-7> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/24318-8> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/24320-4> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/24326-1> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/26464-8> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/30394-1> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/30395-8> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/3094-0> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/3097-3> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/33727-9> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/45398-5> <https://ns.cascadeprotocol.org/cascade#codeClass> "2" .
+  <http://loinc.org/rdf/45399-3> <https://ns.cascadeprotocol.org/cascade#codeClass> "4" .
+  <http://loinc.org/rdf/55175-4> <https://ns.cascadeprotocol.org/cascade#codeClass> "2" .
+  <http://loinc.org/rdf/5895-7> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/6301-6> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/8357-6> <https://ns.cascadeprotocol.org/cascade#codeClass> "2" .
+  <http://loinc.org/rdf/8462-4> <https://ns.cascadeprotocol.org/cascade#codeClass> "2" .
+  <http://loinc.org/rdf/8478-0> <https://ns.cascadeprotocol.org/cascade#codeClass> "2" .
+  <http://loinc.org/rdf/8480-6> <https://ns.cascadeprotocol.org/cascade#codeClass> "2" .
+  <http://loinc.org/rdf/85353-1> <https://ns.cascadeprotocol.org/cascade#codeClass> "2" .
+  <http://loinc.org/rdf/85354-9> <https://ns.cascadeprotocol.org/cascade#codeClass> "2" .
+  <http://loinc.org/rdf/87624-3> <https://ns.cascadeprotocol.org/cascade#codeClass> "1" .
+  <http://loinc.org/rdf/9279-1> <https://ns.cascadeprotocol.org/cascade#codeClass> "2" .
+}
+
 <urn:uuid:8caff025-8214-4910-81d7-16dfac334dae> {
   <http://loinc.org/rdf/1009-0> <http://purl.org/dc/terms/isReplacedBy> <http://loinc.org/rdf/1007-4> .
   <http://loinc.org/rdf/1009-0> <http://www.w3.org/2002/07/owl#deprecated> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
